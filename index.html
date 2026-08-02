@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FitBulls — Premium Gym Equipment | Premier Rubbers Meerut Since 1975</title>
+<meta name="description" content="FitBulls by Premier Rubbers — India's leading gym equipment manufacturer. Dumbbells, weight plates, commercial machines. Meerut UP since 1975.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#080808;--dk:#0f0f0f;--dk2:#161616;--dk3:#1e1e1e;--dk4:#252525;--wh:#fff;--mu:rgba(255,255,255,.52);--mu2:rgba(255,255,255,.28);--bd:rgba(255,255,255,.08);--bd2:rgba(255,255,255,.04);--re:#e02020;--re2:#ff3b3b;--rdm:rgba(224,32,32,.12);--rgl:rgba(224,32,32,.25);--go:#c8983a;--gn:#22c55e;--fh:"Plus Jakarta Sans",sans-serif;--fb:"Manrope",sans-serif;--nh:74px;--ease:cubic-bezier(.4,0,.2,1);--eout:cubic-bezier(0,0,.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bk);color:var(--wh);font-family:var(--fb);font-weight:400;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}img{display:block;object-fit:cover}
+button{cursor:pointer;font-family:var(--fb);border:none;background:none;color:inherit}
+input,textarea,select{font-family:var(--fb);color:var(--wh)}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--re)}::selection{background:var(--re);color:#fff}
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--re),var(--re2));z-index:9999;width:0;pointer-events:none}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9998;background:rgba(18,18,18,.97);backdrop-filter:blur(20px);border:1px solid var(--bd);border-left:3px solid var(--re);border-radius:10px;padding:.9rem 1.3rem;min-width:260px;box-shadow:0 20px 60px rgba(0,0,0,.7);transform:translateX(120%);transition:transform .4s var(--ease)}
+.toast.show{transform:translateX(0)}.toast-t{font-weight:700;font-size:.85rem;margin-bottom:2px}.toast-m{font-size:.75rem;color:var(--mu)}
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nh);display:flex;align-items:center;justify-content:space-between;padding:0 4%;transition:all .5s var(--ease)}
+#nav.stuck{background:rgba(8,8,8,.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--bd);height:64px}
+.logo{display:flex;align-items:center;gap:.7rem;cursor:pointer}.logo img{width:38px;height:38px;object-fit:contain;flex-shrink:0;display:block}
+.logo-n{font-family:var(--fh);font-size:1.4rem;font-weight:800;letter-spacing:-.5px;line-height:1}.logo-n em{color:var(--re);font-style:normal}
+.logo-s{font-size:.56rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--mu);margin-top:2px}
+.nav-ul{display:flex;gap:.1rem;list-style:none}
+.nav-ul a{font-size:.77rem;font-weight:600;color:var(--mu);padding:.48rem .88rem;border-radius:8px;cursor:pointer;transition:all .25s;position:relative;display:block}
+.nav-ul a:hover,.nav-ul a.on{color:var(--wh);background:rgba(255,255,255,.07)}
+.nav-ul a.on::after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:14px;height:2px;background:var(--re);border-radius:2px}
+.nav-r{display:flex;align-items:center;gap:.7rem}
+.nav-sw{position:relative}
+.sib{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--mu);display:flex;align-items:center;justify-content:center;transition:all .25s;font-size:.9rem}
+.sib:hover{background:rgba(255,255,255,.12);color:var(--wh)}
+#si{position:absolute;top:50%;right:44px;transform:translateY(-50%);width:0;opacity:0;pointer-events:none;transition:all .35s var(--ease);background:var(--dk3);border:1px solid var(--bd);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;outline:none}
+#si.on{width:210px;opacity:1;pointer-events:all}#si:focus{border-color:var(--re)}#si::placeholder{color:var(--mu2)}
+.sdrop{position:absolute;top:calc(100% + .6rem);right:0;min-width:290px;background:var(--dk3);border:1px solid var(--bd);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.65);display:none;z-index:100}
+.sdrop.on{display:block}
+.srow{display:flex;align-items:center;gap:.75rem;padding:.78rem 1rem;cursor:pointer;border-bottom:1px solid var(--bd2);transition:background .2s}
+.srow:last-child{border-bottom:none}.srow:hover{background:rgba(255,255,255,.05)}
+.srow img{width:42px;height:42px;border-radius:7px;object-fit:cover;flex-shrink:0;display:block}
+.srow-n{font-size:.82rem;font-weight:600;color:var(--wh)}.srow-c{font-size:.68rem;color:var(--mu);margin-top:1px}
+.ncta{background:var(--re);color:#fff;font-size:.77rem;font-weight:700;padding:.6rem 1.25rem;border-radius:8px;transition:all .25s;box-shadow:0 4px 14px var(--rgl)}
+.ncta:hover{background:var(--re2);transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:5px;padding:6px;cursor:pointer}
+.hbg span{display:block;height:1.5px;background:var(--wh);border-radius:2px;transition:all .3s}
+.hbg span:nth-child(1){width:22px}.hbg span:nth-child(2){width:14px}.hbg span:nth-child(3){width:18px}
+.hbg.on span:nth-child(1){width:22px;transform:translateY(6.5px) rotate(45deg)}.hbg.on span:nth-child(2){opacity:0}.hbg.on span:nth-child(3){width:22px;transform:translateY(-6.5px) rotate(-45deg)}
+.mob{display:none;position:fixed;top:64px;left:0;right:0;z-index:999;background:rgba(8,8,8,.98);backdrop-filter:blur(20px);flex-direction:column;padding:1.25rem 4%;gap:.2rem;border-bottom:1px solid var(--bd)}
+.mob.on{display:flex}.mob a{font-size:.95rem;font-weight:600;color:var(--mu);padding:.78rem 1rem;border-radius:8px;cursor:pointer;transition:all .2s}
+.mob a:hover{color:var(--wh);background:rgba(255,255,255,.06)}
+/* PAGES */
+.pg{display:none}.pg.on{display:block}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-size:.84rem;font-weight:700;padding:.88rem 2rem;border-radius:10px;transition:all .3s var(--ease);cursor:pointer}
+.btn-r{background:var(--re);color:#fff;box-shadow:0 4px 20px var(--rgl)}.btn-r:hover{background:var(--re2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(224,32,32,.4)}
+.btn-g{background:rgba(255,255,255,.07);color:#fff;border:1px solid var(--bd)}.btn-g:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.btn-w{width:100%;justify-content:center}.btn-sm{padding:.58rem 1.2rem;font-size:.77rem;border-radius:8px}
+/* UTILS */
+.sec{padding:5.5rem 4%}
+.tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--re);margin-bottom:.85rem}
+.tag::before{content:"";width:18px;height:2px;background:var(--re);border-radius:2px}
+.h2{font-family:var(--fh);font-size:clamp(1.8rem,3.5vw,3rem);font-weight:800;line-height:1.1;letter-spacing:-.8px}.h2 .r{color:var(--re)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .65s var(--eout),transform .65s var(--eout)}.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.07s}.rv.d2{transition-delay:.14s}.rv.d3{transition-delay:.21s}.rv.d4{transition-delay:.28s}
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hbg2{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=85&fit=crop") center/cover no-repeat;filter:brightness(.28) saturate(.7);transform:scale(1.05);transition:transform 10s ease}
+.hbg2.go{transform:scale(1)}
+.ho1{position:absolute;inset:0;background:linear-gradient(108deg,rgba(8,8,8,.98) 0%,rgba(8,8,8,.68) 50%,rgba(8,8,8,.28) 100%)}
+.ho2{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,1) 0%,transparent 55%)}
+.hdot{position:absolute;inset:0;opacity:.022;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:46px 46px}
+.hc{position:relative;z-index:2;padding:0 4%;padding-top:105px;max-width:860px;width:100%}
+.hpill{display:inline-flex;align-items:center;gap:.6rem;background:rgba(224,32,32,.1);border:1px solid rgba(224,32,32,.2);border-radius:100px;padding:.42rem .95rem .42rem .55rem;margin-bottom:1.75rem;opacity:0;animation:fu .8s .2s forwards}
+.hpd{width:7px;height:7px;border-radius:50%;background:var(--re);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,32,32,.6)}50%{box-shadow:0 0 0 6px rgba(224,32,32,0)}}
+.hpt{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.88)}
+.h1{font-family:var(--fh);font-size:clamp(2.8rem,7vw,6.2rem);font-weight:800;line-height:1;letter-spacing:-2.5px;margin-bottom:1.4rem;opacity:0;animation:fu .9s .4s forwards}
+.h1 .r{color:var(--re);display:block}.h1 .d{color:rgba(255,255,255,.24);display:block;font-size:68%;font-weight:700;letter-spacing:-.5px}
+.hp{font-size:1.08rem;color:var(--mu);line-height:1.85;max-width:510px;margin-bottom:2.2rem;opacity:0;animation:fu .9s .6s forwards}
+.hbtns{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:3.5rem;opacity:0;animation:fu .9s .8s forwards}
+.hstats{display:flex;border:1px solid var(--bd);border-radius:13px;overflow:hidden;background:rgba(255,255,255,.03);backdrop-filter:blur(20px);max-width:520px;opacity:0;animation:fu .9s 1s forwards}
+.hs{flex:1;padding:1.15rem 1.35rem;border-right:1px solid var(--bd);text-align:center}.hs:last-child{border-right:none}
+.hsn{font-family:var(--fh);font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,#fff,rgba(255,255,255,.55));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
+.hsl{font-size:.58rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu);margin-top:3px}
+.hscr{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.45rem;z-index:2;opacity:0;animation:fi 1s 1.7s forwards}
+.sct{font-size:.58rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--mu2)}
+.scm{width:22px;height:33px;border:2px solid rgba(255,255,255,.18);border-radius:12px;display:flex;justify-content:center;padding-top:5px}
+.scb{width:3px;height:6px;background:var(--re);border-radius:2px;animation:scb 2s infinite}
+@keyframes scb{0%{transform:translateY(0);opacity:1}100%{transform:translateY(10px);opacity:0}}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+/* TICKER */
+.ticker{background:var(--re);overflow:hidden;padding:.8rem 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.tki{display:flex;animation:tk 28s linear infinite;width:max-content}
+.tkitem{white-space:nowrap;padding:0 2.2rem;font-size:.73rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;display:flex;align-items:center;gap:.8rem}
+.tkitem::after{content:"\2736";opacity:.38}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* CATS */
+.cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--bd2);border-radius:16px;overflow:hidden;margin-top:2.5rem}
+.cc{position:relative;overflow:hidden;cursor:pointer;background:var(--dk4)}.cc::before{content:"";display:block;padding-bottom:160%}
+.ccbg{position:absolute;inset:0;background-size:cover;background-position:center;transition:all .6s var(--ease);filter:brightness(.42) saturate(.55)}
+.cc:hover .ccbg{filter:brightness(.62) saturate(1.2);transform:scale(1.07)}
+.ccov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.95) 0%,rgba(8,8,8,.25) 55%,transparent 100%)}
+.ccred{position:absolute;inset:0;background:rgba(224,32,32,0);transition:background .4s}.cc:hover .ccred{background:rgba(224,32,32,.06)}
+.ccbody{position:absolute;bottom:0;left:0;right:0;padding:1.25rem 1.1rem;transform:translateY(5px);transition:transform .4s var(--ease)}.cc:hover .ccbody{transform:translateY(0)}
+.ccico{font-size:1.4rem;display:block;margin-bottom:.48rem}.ccname{font-family:var(--fh);font-size:.93rem;font-weight:700;line-height:1.25;color:var(--wh)}
+.cccnt{font-size:.63rem;color:var(--mu);margin-top:.15rem}
+.ccgo{font-size:.62rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--re);margin-top:.5rem;display:block;opacity:0;transform:translateX(-7px);transition:all .35s var(--ease)}
+.cc:hover .ccgo{opacity:1;transform:translateX(0)}
+/* WHY */
+#why{position:relative;overflow:hidden;background:url("https://images.unsplash.com/photo-1581009137042-c552e485697a?w=1920&q=80&fit=crop") center/cover no-repeat fixed}
+#why::before{content:"";position:absolute;inset:0;background:rgba(8,8,8,.91)}
+.wyin{position:relative;z-index:1}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);margin-top:2.5rem;border-radius:12px;overflow:hidden}
+.wcard{position:relative;padding:1.85rem 1.65rem;background:rgba(255,255,255,.03);transition:all .35s var(--ease);overflow:hidden}
+.wcard::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--rdm),transparent);opacity:0;transition:opacity .4s}
+.wcard:hover{background:rgba(255,255,255,.07);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.6)}.wcard:hover::before{opacity:1}
+.wico{width:48px;height:48px;border-radius:11px;background:var(--rdm);border:1px solid rgba(224,32,32,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem;transition:all .35s}
+.wcard:hover .wico{background:var(--re);transform:scale(1.1) rotate(-5deg)}
+.wtitle{font-family:var(--fh);font-size:.95rem;font-weight:700;margin-bottom:.6rem;color:var(--wh)}.wdesc{font-size:.82rem;color:var(--mu);line-height:1.75}
+/* PRODUCT CARDS */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--bd2);border-radius:16px;overflow:hidden;margin-top:2.5rem}
+.pc{background:var(--dk2);cursor:pointer;transition:background .3s;position:relative}.pc:hover{background:var(--dk3)}
+.pcimg{position:relative;width:100%;overflow:hidden;background:var(--dk4)}.pcimg::before{content:"";display:block;padding-bottom:100%}
+.pcimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),filter .5s;filter:brightness(.88)}
+.pc:hover .pcimg img{transform:scale(1.07);filter:brightness(1.02) saturate(1.08)}
+.pcbdgs{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:5px;z-index:2}
+.bdg{font-size:.58rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:5px;display:inline-block}
+.bdg-b{background:var(--re);color:#fff}.bdg-n{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.pcov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.62rem;background:rgba(8,8,8,.75);backdrop-filter:blur(6px);opacity:0;transition:opacity .32s;padding:1.3rem;z-index:3}
+.pc:hover .pcov{opacity:1}
+.ovv,.ovq{width:100%;border-radius:7px;text-align:center;cursor:pointer;transition:background .2s;font-size:.75rem;font-weight:700;padding:.68rem;border:none}
+.ovv{background:var(--re);color:#fff}.ovv:hover{background:var(--re2)}
+.ovq{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:.72rem}.ovq:hover{background:rgba(255,255,255,.16)}
+.pcbody{padding:1.15rem}.pctag{font-size:.62rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--re);margin-bottom:.32rem}
+.pcname{font-family:var(--fh);font-size:.93rem;font-weight:700;line-height:1.28;margin-bottom:.28rem;color:var(--wh)}
+.pcdesc{font-size:.72rem;color:var(--mu);line-height:1.55;margin-bottom:.7rem}
+.pcfoot{display:flex;align-items:center;justify-content:space-between}.pcpr{font-size:.7rem;font-weight:700;color:var(--go)}
+.pcarr{width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:.78rem;transition:all .3s}
+.pc:hover .pcarr{background:var(--re);color:#fff;transform:translateX(2px)}
+/* TESTIMONIALS */
+#testi{background:var(--bk)}
+.tslider{overflow:hidden;border-radius:14px;margin-top:2.5rem}
+.ttrack{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.tcard{min-width:100%;background:var(--dk2);border:1px solid var(--bd);border-radius:14px;padding:2.5rem;display:grid;grid-template-columns:1fr 88px;gap:2.5rem;align-items:center}
+.tleft{min-width:0}.tqm{font-family:serif;font-size:4.5rem;color:var(--rdm);line-height:.75;margin-bottom:.85rem}
+.tstars{color:var(--go);letter-spacing:2px;margin-bottom:.9rem;font-size:.9rem}
+.tquote{font-family:var(--fh);font-size:1.1rem;font-style:italic;font-weight:500;color:rgba(255,255,255,.84);line-height:1.8;margin-bottom:1.5rem}
+.tauth{display:flex;align-items:center;gap:.85rem}
+.tav{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--re),rgba(224,32,32,.35));display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:1.05rem;font-weight:800;flex-shrink:0;border:2px solid rgba(224,32,32,.28)}
+.tname{font-weight:700;font-size:.9rem;color:var(--wh)}.trole{font-size:.7rem;color:var(--mu);margin-top:1px}
+.tright{text-align:center}
+.trnum{font-family:var(--fh);font-size:3.5rem;font-weight:800;line-height:1;background:linear-gradient(135deg,#fff,rgba(255,255,255,.45));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.trstars{color:var(--go);font-size:.78rem;letter-spacing:2px;margin:4px 0}.trlbl{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--mu)}
+.tnav{display:flex;align-items:center;gap:.8rem;margin-top:1.6rem}
+.tbtn{width:40px;height:40px;border-radius:9px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;color:var(--mu);cursor:pointer;transition:all .25s;font-size:.9rem}
+.tbtn:hover{border-color:var(--re);color:var(--re);background:var(--rdm)}
+.tdots{display:flex;gap:5px;align-items:center}.td{width:6px;height:6px;border-radius:50%;background:var(--bd);cursor:pointer;transition:all .3s}.td.on{background:var(--re);width:20px;border-radius:3px}
+/* STATS BAND */
+#sband{background:linear-gradient(135deg,var(--re),#c01818 50%,#8b1010);position:relative;overflow:hidden}
+#sband::before{content:"";position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1600&q=60&fit=crop") center/cover;opacity:.07;mix-blend-mode:luminosity}
+.sbg{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.sbi{padding:2.5rem 1.5rem;border-right:1px solid rgba(255,255,255,.14)}.sbi:last-child{border-right:none}
+.sbn{font-family:var(--fh);font-size:2.8rem;font-weight:800;display:block;line-height:1}
+.sbl{font-size:.66rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-top:5px}
+/* NEWSLETTER */
+#nlsec{background:var(--dk);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.nlw{display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap}
+.nlf{display:flex;flex-direction:column;gap:.75rem;flex:1;max-width:390px;min-width:240px}
+.nli{background:var(--dk3);border:1px solid var(--bd);border-radius:9px;color:var(--wh);padding:.8rem 1rem;font-size:.88rem;width:100%;transition:border-color .25s;outline:none}
+.nli:focus{border-color:var(--re)}.nli::placeholder{color:var(--mu2)}.nlfine{font-size:.68rem;color:var(--mu2)}
+/* FOOTER */
+footer{background:var(--dk);padding:4.5rem 4% 2rem;border-top:1px solid var(--bd)}
+.ftg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3.5rem}
+.ftlo{display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem}
+.ftlo img{width:32px;height:32px;object-fit:contain;flex-shrink:0;display:block}
+.ftbn{font-family:var(--fh);font-size:1.35rem;font-weight:800;line-height:1}.ftbn em{color:var(--re);font-style:normal}
+.ftab{font-size:.82rem;color:var(--mu);line-height:1.78;margin-bottom:1.1rem;max-width:270px}
+.ftct{font-size:.78rem;color:var(--mu);line-height:2}
+.ftsoc{display:flex;gap:.5rem;margin-top:1.1rem}
+.ftso{width:32px;height:32px;border-radius:7px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:.82rem;color:var(--mu);cursor:pointer;transition:all .25s}
+.ftso:hover{border-color:var(--re);color:var(--re);background:var(--rdm)}
+.fth{font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--wh);margin-bottom:1.3rem}
+.ftls{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.ftls li{font-size:.82rem;color:var(--mu);cursor:pointer;transition:color .2s}.ftls li:hover{color:var(--wh)}
+.ftbot{padding-top:1.75rem;border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.85rem}
+.ftcp{font-size:.7rem;color:var(--mu)}.ftbds{display:flex;gap:.45rem;flex-wrap:wrap}
+.ftbdg{font-size:.58rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:3px 8px;border-radius:5px;border:1px solid var(--bd);color:var(--mu)}
+/* PAGE HERO (shared) */
+.ph{padding-top:var(--nh);border-bottom:1px solid var(--bd);position:relative;overflow:hidden;min-height:200px}
+.phbg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.2) saturate(.6)}
+.phov{position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,.97) 0%,rgba(8,8,8,.65) 60%,rgba(8,8,8,.3) 100%)}
+.phov2{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.95) 0%,transparent 60%)}
+.phinn{position:relative;z-index:1;padding:3.5rem 4% 3rem}
+/* PRODUCTS PAGE */
+.prodslyt{display:flex;min-height:80vh}
+.fspanel{width:250px;flex-shrink:0;border-right:1px solid var(--bd);padding:2rem 1.5rem;background:var(--dk);position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto}
+.fst{font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--re);margin-bottom:1.3rem}
+.fssec{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--bd2)}.fssec:last-child{border-bottom:none;margin-bottom:0}
+.fsh{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.85rem}
+.fo{display:flex;align-items:center;gap:.65rem;padding:.28rem 0;cursor:pointer}
+.fo input{accent-color:var(--re);width:14px;height:14px;cursor:pointer}
+.fo span{font-size:.8rem;color:var(--mu);transition:color .2s}.fo:hover span{color:var(--wh)}
+.pm{flex:1;min-width:0;padding:2rem 1.75rem;background:var(--dk2)}
+.ptb{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--bd2);flex-wrap:wrap;gap:.75rem}
+.pccnt{font-size:.78rem;color:var(--mu)}.pccnt strong{color:var(--wh)}
+.ssel{background:var(--dk3);border:1px solid var(--bd);border-radius:7px;color:var(--wh);padding:.48rem .9rem;font-size:.78rem;cursor:pointer;outline:none}.ssel:focus{border-color:var(--re)}
+.p3g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--bd2);border-radius:11px;overflow:hidden}
+/* PRODUCT DETAIL */
+.pdlyt{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;padding:3.5rem 4%;align-items:start}
+.pdmain{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:var(--dk3);cursor:zoom-in;margin-bottom:.65rem}
+.pdmain::before{content:"";display:block;padding-bottom:100%}
+.pdmain img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}.pdmain:hover img{transform:scale(1.05)}
+.pdthumbs{display:flex;gap:6px}
+.pdt{position:relative;flex:1;border-radius:9px;overflow:hidden;border:2px solid transparent;background:var(--dk3);cursor:pointer;transition:border-color .25s}
+.pdt::before{content:"";display:block;padding-bottom:100%}
+.pdt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7);transition:filter .3s}
+.pdt.on,.pdt:hover{border-color:var(--re)}.pdt.on img,.pdt:hover img{filter:brightness(.95)}
+.pdinfo{position:sticky;top:80px}
+.pdcat{font-size:.65rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--re);margin-bottom:.65rem}
+.pdname{font-family:var(--fh);font-size:clamp(1.6rem,3vw,2.5rem);font-weight:800;line-height:1.1;letter-spacing:-.5px;margin-bottom:.4rem;color:var(--wh)}
+.pdmodel{font-size:.7rem;font-weight:600;letter-spacing:2px;color:var(--mu);margin-bottom:1.3rem}
+.pdstk{display:inline-flex;align-items:center;gap:.45rem;font-size:.74rem;font-weight:600;color:var(--gn);margin-bottom:1.3rem}
+.pdstk::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gn);animation:pulse 2s infinite;flex-shrink:0}
+.pdbox{background:var(--dk3);border:1px solid var(--bd);border-radius:13px;padding:1.5rem;margin-bottom:1.5rem}
+.pdbl{font-size:.64rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mu);margin-bottom:.5rem}
+.pdbn{font-size:.78rem;color:var(--mu);line-height:1.68;margin-bottom:1rem}
+.pdtabs{display:flex;border-bottom:1px solid var(--bd);margin-bottom:1.35rem;gap:.15rem}
+.ptab{font-size:.7rem;font-weight:700;color:var(--mu);padding:.68rem 1rem;background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;transition:all .25s}
+.ptab.on{color:var(--wh);border-bottom-color:var(--re)}.ptab:hover{color:var(--wh)}
+.ppanel{display:none;font-size:.84rem;color:var(--mu);line-height:1.82}.ppanel.on{display:block}.ppanel p{margin-bottom:.7rem}
+.sptable{width:100%;border-collapse:collapse}.sptable tr{border-bottom:1px solid var(--bd2)}.sptable td{padding:.58rem 0;font-size:.82rem}
+.sptable td:first-child{color:var(--mu);width:44%}.sptable td:last-child{color:var(--wh)}
+.relsec{padding:3rem 4%;background:var(--dk);border-top:1px solid var(--bd)}
+.relg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--bd2);border-radius:12px;overflow:hidden;margin-top:1.5rem}
+/* ABOUT */
+.abhero{padding-top:var(--nh);min-height:70vh;position:relative;background:url("https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1800&q=82&fit=crop") center/cover no-repeat;display:flex;align-items:flex-end}
+.abhero::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,.97) 0%,rgba(8,8,8,.5) 60%,rgba(8,8,8,.25) 100%)}
+.abhero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,1) 0%,transparent 50%)}
+.abhc{position:relative;z-index:1;padding:4.5rem 4%}
+.abstory{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;padding:5.5rem 4%;align-items:center;background:var(--dk)}
+.abimgw{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--bd)}.abimgw::before{content:"";display:block;padding-bottom:125%}
+.abimgw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) contrast(1.06)}
+.abtag{position:absolute;bottom:1.3rem;right:-.4rem;background:var(--re);color:#fff;padding:.5rem 1.1rem;border-radius:7px;font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.abtl{background:var(--bk);padding:5.5rem 4%;border-top:1px solid var(--bd)}
+.tl{margin-top:2.5rem;position:relative;padding-left:1.75rem}
+.tl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:linear-gradient(to bottom,var(--re),rgba(224,32,32,.1),transparent)}
+.tlitem{padding:0 0 2.5rem 2.2rem;position:relative}
+.tlitem::before{content:"";position:absolute;left:-5.5px;top:.45rem;width:11px;height:11px;border-radius:50%;background:var(--re);border:2px solid var(--bk);box-shadow:0 0 0 3px rgba(224,32,32,.18)}
+.tlyr{font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--re);margin-bottom:.28rem}
+.tlh{font-family:var(--fh);font-size:.95rem;font-weight:700;margin-bottom:.42rem;color:var(--wh)}.tlp{font-size:.82rem;color:var(--mu);line-height:1.75}
+.abteam{padding:5.5rem 4%;background:var(--dk);border-top:1px solid var(--bd)}
+.tmcard{background:var(--dk3);border:1px solid var(--bd);border-radius:14px;padding:2.25rem;max-width:480px;position:relative;overflow:hidden}
+.tmcard::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--re),transparent)}
+.tmn{font-family:var(--fh);font-size:1.55rem;font-weight:800;margin-bottom:.22rem;color:var(--wh)}
+.tmr{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--re);margin-bottom:1rem}
+.tmb{font-size:.84rem;color:var(--mu);line-height:1.82}.tmc{margin-top:1.1rem;font-size:.78rem;color:var(--mu2);line-height:1.8}
+/* CONTACT */
+.cthero{padding-top:var(--nh);position:relative;overflow:hidden;min-height:200px}
+.cthbg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80&fit=crop") center/cover no-repeat;filter:brightness(.2) saturate(.5)}
+.cthov{position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,.97),rgba(8,8,8,.55))}
+.cthov2{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,1) 0%,transparent 60%)}
+.cthc{position:relative;z-index:1;padding:3.5rem 4% 3rem}
+.ctlyt{display:grid;grid-template-columns:1fr 1.3fr;gap:3.5rem;padding:4.5rem 4%;background:var(--dk)}
+.ctdi{display:flex;align-items:flex-start;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--bd2)}
+.ctico{width:42px;height:42px;border-radius:10px;background:var(--rdm);border:1px solid rgba(224,32,32,.2);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0;transition:all .3s}
+.ctdi:hover .ctico{background:var(--re);transform:scale(1.05)}
+.ctlb{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mu);margin-bottom:.25rem}
+.ctvl{font-size:.84rem;color:rgba(255,255,255,.78);line-height:1.58}
+.cfc{background:var(--dk3);border:1px solid var(--bd);border-radius:14px;padding:2.25rem;position:relative;overflow:hidden}
+.cfc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--re),var(--re2),transparent)}
+.cfct{font-family:var(--fh);font-size:1.4rem;font-weight:800;margin-bottom:1.75rem;color:var(--wh)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}.fg{margin-bottom:.9rem}
+.fl{display:block;font-size:.63rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--mu);margin-bottom:.48rem}
+.fi,.fta,.fse{width:100%;background:var(--dk2);border:1px solid var(--bd);border-radius:9px;color:var(--wh);padding:.78rem .95rem;font-size:.86rem;transition:all .25s;outline:none}
+.fi:focus,.fta:focus,.fse:focus{border-color:var(--re);background:rgba(224,32,32,.04)}
+.fi::placeholder,.fta::placeholder{color:var(--mu2)}.fta{min-height:120px;resize:vertical}
+.faqsec{position:relative;overflow:hidden}
+.faqbg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=1600&q=60&fit=crop") center/cover;filter:brightness(.1) saturate(.3)}
+.faqov{position:absolute;inset:0;background:rgba(8,8,8,.94)}.faqinn{position:relative;z-index:1;padding:5rem 4%}
+.faqitem{border-bottom:1px solid var(--bd2)}
+.faqq{width:100%;background:none;border:none;color:var(--wh);font-family:var(--fh);font-size:.97rem;font-weight:700;text-align:left;padding:1.1rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.85rem;transition:color .25s}
+.faqq:hover{color:rgba(255,255,255,.8)}
+.faqico{width:24px;height:24px;border-radius:6px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;color:var(--mu);transition:all .3s}
+.faqitem.open .faqico{background:var(--re);border-color:var(--re);color:#fff;transform:rotate(180deg)}
+.faqa{max-height:0;overflow:hidden;font-size:.84rem;color:var(--mu);line-height:1.82;transition:max-height .4s var(--ease),padding .4s}
+.faqitem.open .faqa{max-height:280px;padding-bottom:1.1rem}
+/* ADMIN */
+.admlg{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bk);padding:2rem;position:relative;overflow:hidden}
+.admlg::before{content:"";position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=60&fit=crop") center/cover;filter:brightness(.08)}
+.admcard{background:rgba(22,22,22,.97);border:1px solid var(--bd);border-radius:18px;padding:2.75rem;width:100%;max-width:390px;box-shadow:0 20px 60px rgba(0,0,0,.7);position:relative;overflow:hidden;backdrop-filter:blur(20px)}
+.admcard::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--re),var(--re2))}
+.admt{font-family:var(--fh);font-size:1.7rem;font-weight:800;letter-spacing:-.4px;margin-bottom:.35rem;color:var(--wh)}
+.adms{font-size:.82rem;color:var(--mu);margin-bottom:1.75rem}
+.admwrap{min-height:100vh;background:var(--bk)}
+.admtop{height:62px;background:var(--dk2);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 1.75rem;position:sticky;top:0;z-index:100}
+.admtopt{font-family:var(--fh);font-size:1.15rem;font-weight:800;color:var(--wh)}.admtopt em{color:var(--re);font-style:normal}
+.admbody{display:flex;min-height:calc(100vh - 62px)}
+.admside{width:210px;background:var(--dk2);border-right:1px solid var(--bd);padding:1.35rem 0;flex-shrink:0}
+.admsidett{font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--mu);padding:0 1.35rem;margin-bottom:.75rem}
+.admni{display:flex;align-items:center;gap:.65rem;padding:.78rem 1.35rem;color:var(--mu);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .22s;border-left:3px solid transparent}
+.admni:hover,.admni.on{color:var(--wh);background:rgba(255,255,255,.05);border-left-color:var(--re)}
+.admcont{flex:1;padding:2.25rem;overflow-y:auto;background:var(--dk)}
+.admpn{display:none}.admpn.on{display:block}
+.admst{font-family:var(--fh);font-size:1.5rem;font-weight:800;letter-spacing:-.3px;margin-bottom:1.75rem;color:var(--wh)}.admst em{color:var(--re);font-style:normal}
+.scrow{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:2.25rem}
+.sc{background:var(--dk2);border:1px solid var(--bd);border-radius:12px;padding:1.5rem;position:relative;overflow:hidden}
+.sc::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--bd)}.sc.hi::after{background:linear-gradient(90deg,var(--re),transparent)}
+.scn{font-family:var(--fh);font-size:2.2rem;font-weight:800;line-height:1;color:var(--wh)}.scn.r{color:var(--re)}
+.scl{font-size:.65rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu);margin-top:.35rem}
+.tw{background:var(--dk2);border:1px solid var(--bd);border-radius:12px;overflow:auto;margin-bottom:1.75rem}
+.dt{width:100%;border-collapse:collapse}
+.dt th{font-size:.6rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--mu);padding:.85rem 1.1rem;border-bottom:1px solid var(--bd);text-align:left;background:rgba(255,255,255,.02);white-space:nowrap}
+.dt td{padding:.82rem 1.1rem;font-size:.8rem;color:var(--mu);border-bottom:1px solid var(--bd2)}.dt tr:last-child td{border-bottom:none}.dt tr:hover td{background:rgba(255,255,255,.02);color:var(--wh)}
+.sp{font-size:.58rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:5px;display:inline-block}
+.sp-new{background:rgba(224,32,32,.15);color:var(--re2)}.sp-read{background:rgba(34,197,94,.15);color:var(--gn)}.sp-done{background:rgba(255,255,255,.08);color:var(--mu)}
+.stsel{background:var(--dk3);border:1px solid var(--bd);border-radius:6px;color:var(--wh);padding:3px 7px;font-size:.7rem;cursor:pointer;outline:none}
+@media(max-width:1100px){.cgrid{grid-template-columns:repeat(3,1fr)}.wgrid{grid-template-columns:repeat(2,1fr)}.pgrid{grid-template-columns:repeat(2,1fr)}.scrow{grid-template-columns:repeat(2,1fr)}.sbg{grid-template-columns:repeat(2,1fr)}.pdlyt{grid-template-columns:1fr;gap:2.5rem}.pdinfo{position:static}.abstory{grid-template-columns:1fr;gap:3rem}.ctlyt{grid-template-columns:1fr}.ftg{grid-template-columns:1fr 1fr}.relg{grid-template-columns:repeat(2,1fr)}.p3g{grid-template-columns:repeat(2,1fr)}.admbody{flex-direction:column}.admside{width:100%;padding:.4rem 0}}
+@media(max-width:768px){:root{--nh:64px}.nav-ul,.ncta{display:none}.hbg{display:flex}.cgrid{grid-template-columns:repeat(2,1fr)}.pgrid{grid-template-columns:1fr}.ftg{grid-template-columns:1fr}.hstats{flex-wrap:wrap}.hs{min-width:50%;border-right:none;border-bottom:1px solid var(--bd)}.hs:nth-child(odd){border-right:1px solid var(--bd)}.hbtns{flex-direction:column;align-items:flex-start}.btn{width:100%;justify-content:center}.prodslyt{flex-direction:column}.fspanel{width:100%;height:auto;position:relative;top:0}.frow{grid-template-columns:1fr}.ftbot{flex-direction:column;align-items:flex-start}.tcard{grid-template-columns:1fr;gap:1.5rem;padding:1.75rem}.tright{display:flex;gap:1rem;align-items:baseline}.sbg{grid-template-columns:1fr 1fr}.p3g{grid-template-columns:1fr}.relg{grid-template-columns:1fr 1fr}.wgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.cgrid{grid-template-columns:1fr}.scrow{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div id="prog"></div>
+<div class="toast" id="toast"><div class="toast-t" id="tt"></div><div class="toast-m" id="tm"></div></div>
+<nav id="nav">
+  <div class="logo" onclick="G('home')"><img src="/logo.webp" alt="FitBulls" onerror="this.style.display='none'"><div><div class="logo-n">Fit<em>Bulls</em></div><div class="logo-s">By Premier Rubbers &middot; Est. 1975</div></div></div>
+  <ul class="nav-ul"><li><a id="nv-home" class="on" onclick="G('home')">Home</a></li><li><a id="nv-products" onclick="G('products')">Products</a></li><li><a id="nv-about" onclick="G('about')">About</a></li><li><a id="nv-contact" onclick="G('contact')">Contact</a></li></ul>
+  <div class="nav-r"><div class="nav-sw"><button class="sib" id="sibtn">&#128269;</button><input id="si" type="text" placeholder="Search products&#8230;" autocomplete="off"><div class="sdrop" id="sdrop"></div></div><button class="ncta" onclick="G('contact')">Get a Quote</button><button class="hbg" id="hbgbtn"><span></span><span></span><span></span></button></div>
+</nav>
+<nav class="mob" id="mobmenu"><a onclick="G('home');cM()">Home</a><a onclick="G('products');cM()">Products</a><a onclick="G('about');cM()">About</a><a onclick="G('contact');cM()">Contact</a><a onclick="G('contact');cM()" style="color:var(--re)">Get a Quote &#8594;</a></nav>
+
+<!-- HOME -->
+<div id="pg-home" class="pg on">
+<section id="hero">
+  <div class="hbg2" id="heroBg"></div><div class="ho1"></div><div class="ho2"></div><div class="hdot"></div>
+  <div class="hc">
+    <div class="hpill"><div class="hpd"></div><div class="hpt">Est. 1975 &middot; Meerut, India &middot; 500+ Products &middot; 4 Manufacturing Units</div></div>
+    <h1 class="h1">Forged for<br><span class="r">Champions.</span><span class="d">Built to Outlast Everything.</span></h1>
+    <p class="hp">Premier Rubbers manufactures world-class gym equipment trusted by thousands of gym owners, athletes and distributors across India and internationally.</p>
+    <div class="hbtns"><button class="btn btn-r" onclick="G('products')">Explore Equipment &#8594;</button><button class="btn btn-g" onclick="G('contact')">Request a Quote</button></div>
+    <div class="hstats"><div class="hs"><div class="hsn">1975</div><div class="hsl">Est. Since</div></div><div class="hs"><div class="hsn">500+</div><div class="hsl">Products</div></div><div class="hs"><div class="hsn">4</div><div class="hsl">Mfg. Units</div></div><div class="hs"><div class="hsn">180kg</div><div class="hsl">Max User Wt.</div></div></div>
+  </div>
+  <div class="hscr"><div class="sct">Scroll</div><div class="scm"><div class="scb"></div></div></div>
+</section>
+<div class="ticker"><div class="tki"><div class="tkitem">Dumbbells</div><div class="tkitem">Weight Plates</div><div class="tkitem">Phantom Series</div><div class="tkitem">Rogue Series</div><div class="tkitem">Plate Loaded</div><div class="tkitem">Rigs &amp; Racks</div><div class="tkitem">Cardio Equipment</div><div class="tkitem">Barbells</div><div class="tkitem">Commercial Grade</div><div class="tkitem">Made in India</div><div class="tkitem">Since 1975</div><div class="tkitem">Dumbbells</div><div class="tkitem">Weight Plates</div><div class="tkitem">Phantom Series</div><div class="tkitem">Rogue Series</div><div class="tkitem">Plate Loaded</div><div class="tkitem">Rigs &amp; Racks</div><div class="tkitem">Cardio Equipment</div><div class="tkitem">Barbells</div><div class="tkitem">Commercial Grade</div><div class="tkitem">Made in India</div><div class="tkitem">Since 1975</div></div></div>
+<section class="sec" style="background:var(--dk)"><div class="tag rv">Product Range</div><h2 class="h2 rv">Our <span class="r">Catalogue</span></h2><div class="cgrid" id="catsGrid"></div></section>
+<section id="why" class="sec"><div class="wyin"><div class="tag rv">Why FitBulls</div><h2 class="h2 rv" style="max-width:580px">Trusted by <span class="r">Thousands</span> Across India</h2><div class="wgrid"><div class="wcard rv d1"><div class="wico">&#127981;</div><div class="wtitle">In-House Manufacturing</div><p class="wdesc">From raw casting to finished product — manufactured across 4 units in Meerut. Full quality control, zero outsourcing.</p></div><div class="wcard rv d2"><div class="wico">&#9881;&#65039;</div><div class="wtitle">Automated Production</div><p class="wdesc">State-of-the-art rubber processing, kneaders, mixers, cutting, welding and moulding ensures consistent quality at every scale.</p></div><div class="wcard rv d3"><div class="wico">&#128666;</div><div class="wtitle">Pan-India Delivery</div><p class="wdesc">Reliable dispatch to gyms, wholesalers and retailers nationwide. Bulk and commercial orders receive priority handling.</p></div><div class="wcard rv d4"><div class="wico">&#127760;</div><div class="wtitle">Export Ready</div><p class="wdesc">Active international exporter. GST: 09AABFP0071D1ZP. Competitive export pricing available for qualified buyers worldwide.</p></div></div></div></section>
+<section class="sec" style="background:var(--dk)"><div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem"><div><div class="tag rv">Top Products</div><h2 class="h2 rv">Featured <span class="r">Equipment</span></h2></div><button class="btn btn-g rv btn-sm" onclick="G('products')">View All &#8594;</button></div><div class="pgrid" id="featGrid"></div></section>
+<section id="testi" class="sec"><div class="tag rv">Client Reviews</div><h2 class="h2 rv">What Our <span class="r">Clients Say</span></h2><div class="tslider rv"><div class="ttrack" id="ttrack"></div></div><div class="tnav"><button class="tbtn" onclick="mvT(-1)">&#8592;</button><div class="tdots" id="tdots"></div><button class="tbtn" onclick="mvT(1)">&#8594;</button></div></section>
+<section id="sband"><div class="sbg"><div class="sbi rv d1"><span class="sbn">1975</span><span class="sbl">Established Since</span></div><div class="sbi rv d2"><span class="sbn">500+</span><span class="sbl">Products &amp; SKUs</span></div><div class="sbi rv d3"><span class="sbn">4</span><span class="sbl">Manufacturing Units</span></div><div class="sbi rv d4"><span class="sbn">PAN India</span><span class="sbl">Supply &amp; Export</span></div></div></section>
+<section id="nlsec" class="sec"><div class="nlw"><div><div class="tag">Stay Updated</div><h2 class="h2" style="font-size:clamp(1.55rem,3vw,2.3rem)">New Products &amp;<br><span class="r">Trade Offers</span></h2><p style="font-size:.9rem;color:var(--mu);line-height:1.82;max-width:360px;margin-top:.65rem">Subscribe for new launches, wholesale offers and industry updates from Premier Rubbers.</p></div><form class="nlf" onsubmit="doNL(event)"><input class="nli" type="text" id="nlN" placeholder="Your name"><input class="nli" type="email" id="nlE" placeholder="Business email address" required><button class="btn btn-r btn-w" type="submit">Subscribe Now &#8594;</button><p class="nlfine">No spam. For trade enquiries use the Contact page.</p></form></div></section>
+<footer><div class="ftg"><div><div class="ftlo"><img src="/logo.webp" alt="" onerror="this.style.display='none'"><div class="ftbn">Fit<em>Bulls</em></div></div><p class="ftab">Premium gym equipment by Premier Rubbers, Meerut. India's trusted Manufacturer, Wholesaler, Exporter &amp; Supplier since 1975.</p><div class="ftct">&#128205; C-4-5, Delhi Road, Sports Goods Complex<br>Meerut &ndash; 250002, Uttar Pradesh, India<br>&#128222; 08048958125 &nbsp;|&nbsp; &#127760; www.fitbulls.co.in</div><div class="ftsoc"><div class="ftso">&#128247;</div><div class="ftso">&#128100;</div><div class="ftso">&#9654;&#65039;</div></div></div><div><div class="fth">Products</div><ul class="ftls"><li onclick="goCat('dumbbells')">Dumbbells</li><li onclick="goCat('weight-lifting-plates')">Weight Lifting Plates</li><li onclick="goCat('phantom-series')">Phantom Series</li><li onclick="goCat('rogue-series')">Rogue Series</li><li onclick="goCat('plate-loaded-series')">Plate Loaded Series</li><li onclick="goCat('rigs-and-racks')">Rigs &amp; Racks</li></ul></div><div><div class="fth">Services</div><ul class="ftls"><li onclick="G('contact')">Wholesale Enquiry</li><li onclick="G('contact')">Export Enquiry</li><li onclick="G('contact')">Commercial Gym Setup</li><li onclick="G('contact')">Bulk Orders</li></ul></div><div><div class="fth">Company</div><ul class="ftls"><li onclick="G('about')">About Us</li><li onclick="G('contact')">Contact</li><li onclick="window.open('https://www.fitbulls.co.in','_blank')">Official Website</li><li onclick="G('admin')">Admin Panel</li></ul></div></div><div class="ftbot"><div class="ftcp">&copy; 2024 FitBulls &middot; Premier Rubbers, Meerut</div><div class="ftbds"><span class="ftbdg">Manufacturer</span><span class="ftbdg">Wholesaler</span><span class="ftbdg">Exporter</span><span class="ftbdg">Since 1975</span></div><div class="ftcp">GST: 09AABFP0071D1ZP</div></div></footer>
+</div>
+
+<!-- PRODUCTS -->
+<div id="pg-products" class="pg">
+  <div class="ph"><div class="phbg" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80&fit=crop')"></div><div class="phov"></div><div class="phov2"></div><div class="phinn"><div class="tag">Full Catalogue</div><h1 class="h2">Our <span class="r">Products</span></h1><p style="font-size:.88rem;color:var(--mu);margin-top:.4rem">500+ products &middot; 10 categories &middot; Manufacturer-direct pricing</p></div></div>
+  <div class="prodslyt"><aside class="fspanel"><div class="fst">Filter By</div><div class="fssec"><div class="fsh">Category</div><div id="fCatList"><label class="fo"><input type="radio" name="cat" value="" checked onchange="doFilter()"><span>All Products</span></label></div></div><div class="fssec"><div class="fsh">Highlights</div><label class="fo"><input type="checkbox" id="ff" onchange="doFilter()"><span>Featured Only</span></label><label class="fo"><input type="checkbox" id="fb2" onchange="doFilter()"><span>Bestsellers</span></label><label class="fo"><input type="checkbox" id="fn" onchange="doFilter()"><span>New Arrivals</span></label></div></aside><div class="pm"><div class="ptb"><span class="pccnt" id="pCnt"></span><select class="ssel" onchange="doFilter()"><option value="">Featured First</option><option value="az">A &ndash; Z</option></select></div><div class="p3g" id="pGrid"></div></div></div>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<div id="pg-product-detail" class="pg">
+  <div class="ph"><div class="phbg" style="background-image:url('https://images.unsplash.com/photo-1581009137042-c552e485697a?w=1600&q=70&fit=crop')"></div><div class="phov"></div><div class="phov2"></div><div class="phinn"><button onclick="G('products')" style="background:rgba(255,255,255,.1);border:1px solid var(--bd);border-radius:8px;color:var(--mu);font-size:.76rem;font-weight:600;padding:.5rem .95rem;cursor:pointer">&#8592; Back to Products</button></div></div>
+  <div id="pdcont"></div>
+  <div class="relsec"><div class="tag">Related Products</div><div class="relg" id="relg"></div></div>
+</div>
+
+<!-- ABOUT -->
+<div id="pg-about" class="pg">
+  <div class="abhero"><div class="abhc"><div class="tag">Our Story</div><h1 style="font-family:var(--fh);font-size:clamp(2.2rem,5vw,4.3rem);font-weight:800;line-height:1.06;letter-spacing:-1.5px;max-width:680px;color:var(--wh)">Born in a Foundry.<br><span style="color:var(--re)">Built for Champions.</span></h1></div></div>
+  <div class="abstory"><div><div class="tag rv">The Mission</div><h2 class="h2 rv">India&rsquo;s Premier <span class="r">Gym Equipment</span> Manufacturer</h2><p style="font-size:.88rem;color:var(--mu);line-height:1.88;margin:.7rem 0" class="rv">Established in 1975, <strong style="color:#fff">Premier Rubbers</strong> is a leading Manufacturer, Wholesaler, Exporter, Supplier and Importer of a wide range of gym machines and equipment under the <strong style="color:#fff">FitBulls</strong> brand.</p><p style="font-size:.88rem;color:var(--mu);line-height:1.88;margin-bottom:.8rem" class="rv">Self-reliant from raw casting to finished product — manufactured in-house across four production units with automated rubber processing, kneaders, mixers, cutting, welding and moulding.</p><p style="font-size:.88rem;color:var(--mu);line-height:1.88;margin-bottom:1.85rem" class="rv">Under the leadership of <strong style="color:#fff">Mr. Samyak Jain</strong>, we have gained a vast clientele spanning gym owners, distributors, exporters and athletes across India and beyond.</p><div style="display:flex;gap:.9rem;flex-wrap:wrap" class="rv"><button class="btn btn-r" onclick="G('contact')">Get in Touch &#8594;</button><button class="btn btn-g" onclick="G('products')">View Products</button></div></div><div class="rv"><div class="abimgw"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=85&fit=crop" alt="FitBulls Equipment"><div class="abtag">Est. 1975</div></div></div></div>
+  <div class="abtl"><div class="tag rv">Journey</div><h2 class="h2 rv">Our <span class="r">Milestones</span></h2><div class="tl"><div class="tlitem rv"><div class="tlyr">1975</div><div class="tlh">Founded in Meerut</div><p class="tlp">Premier Rubbers established in Meerut — India's hub for sports goods manufacturing. Started with rubber gym equipment production.</p></div><div class="tlitem rv"><div class="tlyr">1990s</div><div class="tlh">Scaling Production</div><p class="tlp">Expanded to multiple manufacturing units. Installed automated rubber processing, kneaders, mixers, cutting, welding and moulding for scalable quality.</p></div><div class="tlitem rv"><div class="tlyr">2000s</div><div class="tlh">Export &amp; Wholesale Growth</div><p class="tlp">Became a recognized Wholesaler, Exporter and Supplier across India and internationally. GST registered: 09AABFP0071D1ZP.</p></div><div class="tlitem rv"><div class="tlyr">2010s</div><div class="tlh">FitBulls Brand Launch</div><p class="tlp">Launched FitBulls brand — Phantom, FLD, Rogue, Plate Loaded Series plus the complete dumbbell and weight plate range.</p></div><div class="tlitem rv"><div class="tlyr">Today</div><div class="tlh">500+ Products &middot; Pan-India</div><p class="tlp">Four manufacturing units, 500+ SKUs, growing network of gym owners, distributors and exporters across India and internationally.</p></div></div></div>
+  <div class="abteam"><div class="tag rv">Leadership</div><div class="tmcard rv"><div class="tmn">Mr. Samyak Jain</div><div class="tmr">Owner &middot; Premier Rubbers</div><p class="tmb">Under the leadership of Mr. Samyak Jain, Premier Rubbers has built FitBulls into a trusted name across India's fitness industry. His focus on in-house manufacturing quality, customer service and self-reliant production sets Premier Rubbers apart.</p><div class="tmc">&#128205; C-4-5, Delhi Road, Sports Goods Complex, Meerut &ndash; 250002, UP<br>&#128222; 08048958125</div></div></div>
+</div>
+
+<!-- CONTACT -->
+<div id="pg-contact" class="pg">
+  <div class="cthero"><div class="cthbg"></div><div class="cthov"></div><div class="cthov2"></div><div class="cthc"><div class="tag">Get in Touch</div><h1 class="h2">Enquire About Our <span class="r">Products</span></h1><p style="font-size:.88rem;color:var(--mu);margin-top:.4rem;max-width:470px">Wholesale, export, bulk orders or commercial gym setup — we respond within 24 hours.</p></div></div>
+  <div class="ctlyt"><div><div class="ctdi"><div class="ctico">&#128222;</div><div><div class="ctlb">Phone</div><div class="ctvl">08048958125<br><span style="font-size:.7rem;color:var(--mu2)">Mon&ndash;Sat &middot; 79% Response Rate</span></div></div></div><div class="ctdi"><div class="ctico">&#127760;</div><div><div class="ctlb">Website</div><div class="ctvl"><a href="https://www.fitbulls.co.in" target="_blank" style="color:var(--re)">www.fitbulls.co.in</a></div></div></div><div class="ctdi"><div class="ctico">&#128205;</div><div><div class="ctlb">Factory &amp; Office</div><div class="ctvl">C-4-5, Premier Rubber, Delhi Road<br>Sports Goods Complex<br>Meerut &ndash; 250002, Uttar Pradesh, India</div></div></div><div class="ctdi"><div class="ctico">&#129534;</div><div><div class="ctlb">GST Number</div><div class="ctvl">09AABFP0071D1ZP</div></div></div><div class="ctdi"><div class="ctico">&#128100;</div><div><div class="ctlb">Owner</div><div class="ctvl">Mr. Samyak Jain &mdash; Partner, Premier Rubbers</div></div></div></div>
+  <div><div class="cfc"><div class="cfct">Send an Enquiry</div><form onsubmit="doEnq(event)" id="enqF"><div class="frow"><div class="fg"><label class="fl">Full Name *</label><input class="fi" name="name" placeholder="Your name" required></div><div class="fg"><label class="fl">Email *</label><input class="fi" name="email" type="email" placeholder="your@email.com" required></div></div><div class="frow"><div class="fg"><label class="fl">Phone</label><input class="fi" name="phone" placeholder="+91 98765 43210"></div><div class="fg"><label class="fl">City</label><input class="fi" name="city" placeholder="Delhi, Mumbai&#8230;"></div></div><div class="fg"><label class="fl">Company / Gym Name</label><input class="fi" name="company" placeholder="Optional"></div><div class="fg"><label class="fl">Enquiry Type</label><select class="fse" name="enquiryType"><option value="general">General Enquiry</option><option value="wholesale">Wholesale / Bulk Order</option><option value="export">Export Enquiry</option><option value="gym-setup">Commercial Gym Setup</option><option value="product">Specific Product Enquiry</option></select></div><div class="fg"><label class="fl">Message *</label><textarea class="fta" name="message" placeholder="Tell us what you need — products, quantities, delivery location&#8230;" required></textarea></div><button class="btn btn-r btn-w" type="submit" id="enqBtn">Send Enquiry &#8594;</button></form></div></div></div>
+  <div class="faqsec"><div class="faqbg"></div><div class="faqov"></div><div class="faqinn"><div class="tag rv">FAQ</div><h2 class="h2 rv" style="margin-bottom:2rem">Common <span class="r">Questions</span></h2><div class="rv d1"><div class="faqitem"><button class="faqq" onclick="tFaq(this)">Do you supply to gyms and distributors? <span class="faqico">&#8595;</span></button><div class="faqa">Yes. We supply to gym owners, distributors, retailers and exporters across India with competitive wholesale pricing. Contact us for volume-based quotations.</div></div><div class="faqitem"><button class="faqq" onclick="tFaq(this)">Do you export internationally? <span class="faqico">&#8595;</span></button><div class="faqa">Yes, Premier Rubbers actively exports FitBulls equipment internationally. Contact us with your country, required products and quantities for export pricing and MOQ details.</div></div><div class="faqitem"><button class="faqq" onclick="tFaq(this)">What product series do you manufacture? <span class="faqico">&#8595;</span></button><div class="faqa">Phantom Series (FPS), FLD Series, Rogue Series (FRS), Plate Loaded Series (TA range), Dumbbells (Bouncer, Hexagon, Vinyl, Chrome, Arc), Weight Lifting Plates, Spin Bikes, Elliptical Trainers, Weight Lifting Rods, Rigs &amp; Racks and more.</div></div><div class="faqitem"><button class="faqq" onclick="tFaq(this)">What is the maximum user weight? <span class="faqico">&#8595;</span></button><div class="faqa">Our commercial gym machines are rated for a maximum user weight of 180 kg, built to commercial-grade standards for heavy daily use in professional gyms.</div></div><div class="faqitem"><button class="faqq" onclick="tFaq(this)">Can you supply a complete commercial gym? <span class="faqico">&#8595;</span></button><div class="faqa">Yes. We provide complete commercial gym equipment supply — cardio, strength, free weights — within your budget. Contact us for a complete package quotation.</div></div><div class="faqitem"><button class="faqq" onclick="tFaq(this)">Where is Premier Rubbers located? <span class="faqico">&#8595;</span></button><div class="faqa">C-4-5, Premier Rubber, Delhi Road, Sports Goods Complex, Meerut — 250002, UP, India. Call 08048958125. Owner: Mr. Samyak Jain.</div></div></div></div></div>
+</div>
+
+<!-- ADMIN -->
+<div id="pg-admin" class="pg">
+  <div id="aLg" class="admlg"><div class="admcard"><div class="admt">FitBulls <em>Admin</em></div><div class="adms">Sign in to manage products and enquiries</div><form onsubmit="doLg(event)"><div class="fg"><label class="fl">Username</label><input class="fi" id="aU" value="admin" required></div><div class="fg" style="margin-bottom:1.4rem"><label class="fl">Password</label><input class="fi" id="aP" type="password" value="fitbulls2024" required></div><button class="btn btn-r btn-w" type="submit">Sign In &#8594;</button><div id="aErr" style="color:var(--re2);font-size:.78rem;margin-top:.75rem;display:none"></div></form></div></div>
+  <div id="aDsh" class="admwrap" style="display:none"><div class="admtop"><div class="admtopt">FitBulls <em>Admin</em></div><div style="display:flex;align-items:center;gap:.85rem"><span style="font-size:.75rem;color:var(--mu)" id="aWho"></span><button class="btn btn-g btn-sm" onclick="G('home')">&#8592; Site</button><button class="btn btn-g btn-sm" onclick="doLo()">Logout</button></div></div><div class="admbody"><div class="admside"><div class="admsidett">Navigation</div><div class="admni on" id="ni-dash" onclick="aPn('dash')">&#128202; Dashboard</div><div class="admni" id="ni-enqs" onclick="aPn('enqs')">&#128233; Enquiries</div><div class="admni" id="ni-prods" onclick="aPn('prods')">&#128230; Products</div><div class="admni" id="ni-subs" onclick="aPn('subs')">&#128231; Subscribers</div></div><div class="admcont"><div class="admpn on" id="ap-dash"><div class="admst">Dashboard <em>Overview</em></div><div class="scrow" id="admSt"></div><div style="font-family:var(--fh);font-size:1rem;font-weight:700;margin-bottom:.85rem;color:var(--wh)">Recent Enquiries</div><div class="tw" id="dEnqs"><p style="padding:2rem;text-align:center;color:var(--mu);font-size:.85rem">Loading&#8230;</p></div></div><div class="admpn" id="ap-enqs"><div class="admst">All <em>Enquiries</em></div><div class="tw" id="aEnqs"></div></div><div class="admpn" id="ap-prods"><div class="admst">Product <em>Catalogue</em></div><div class="tw" id="aPrds"></div></div><div class="admpn" id="ap-subs"><div class="admst">Newsletter <em>Subscribers</em></div><div class="tw" id="aSubs"></div></div></div></div></div>
+</div>
+<script>
+// ALL DATA HARDCODED — works without server
+var CATS=[
+{id:'c1',slug:'dumbbells',name:'Dumbbells',icon:'💪',count:5,img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=85&fit=crop'},
+{id:'c2',slug:'weight-lifting-plates',name:'Weight Lifting Plates',icon:'⚖️',count:3,img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=85&fit=crop'},
+{id:'c3',slug:'phantom-series',name:'Phantom Series',icon:'🏭',count:3,img:'https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=600&q=85&fit=crop'},
+{id:'c4',slug:'rogue-series',name:'Rogue Series',icon:'🔩',count:2,img:'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&q=85&fit=crop'},
+{id:'c5',slug:'fld-series',name:'FLD Series',icon:'🏗️',count:2,img:'https://images.unsplash.com/photo-1576678927484-cc907957088c?w=600&q=85&fit=crop'},
+{id:'c6',slug:'plate-loaded-series',name:'Plate Loaded Series',icon:'🎯',count:2,img:'https://images.unsplash.com/photo-1533681904393-9ab6eee7e408?w=600&q=85&fit=crop'},
+{id:'c7',slug:'rigs-and-racks',name:'Rigs and Racks',icon:'🏆',count:2,img:'https://images.unsplash.com/photo-1581009137042-c552e485697a?w=600&q=85&fit=crop'},
+{id:'c8',slug:'cardio',name:'Cardio Equipment',icon:'🏃',count:1,img:'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=600&q=85&fit=crop'},
+{id:'c9',slug:'weight-lifting-rods',name:'Weight Lifting Rods',icon:'🥇',count:2,img:'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=600&q=85&fit=crop'},
+{id:'c10',slug:'indian-gym-equipment',name:'Indian Gym Equipment',icon:'🇮🇳',count:3,img:'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=85&fit=crop'}
+];
+var PRODS=[
+{id:'p1',slug:'bouncer-dumbbell',cat:'c1',cs:'dumbbells',cn:'Dumbbells',name:'FitBulls Bouncer Dumbbell',model:'BOUND-DB',feat:true,best:true,isnew:false,sd:'Vinyl-coated cast iron — ideal for home and gym',desc:'Superior quality cast iron with smooth vinyl coating provides anti-slip grip and prevents floor damage. Perfect for beginners and women.',specs:{Material:'Cast Iron + Vinyl',Weights:'1 to 25 kg pairs',Grip:'Anti-slip vinyl',Use:'Home and Gym','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=85&fit=crop'},
+{id:'p2',slug:'hexagon-rubber-dumbbell',cat:'c1',cs:'dumbbells',cn:'Dumbbells',name:'Hexagon Rubber Dumbbell',model:'HEX-RB',feat:true,best:true,isnew:false,sd:'Hex design prevents rolling — rubber coated commercial grade',desc:'Unique hexagonal design prevents rolling while rubber coating protects flooring. Built for heavy daily use in commercial gyms.',specs:{Material:'Cast Iron + Rubber',Shape:'Hexagonal',Weights:'2 to 50 kg pairs',Handle:'Knurled chrome',Use:'Commercial and Home','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=85&fit=crop'},
+{id:'p3',slug:'chrome-dumbbell',cat:'c1',cs:'dumbbells',cn:'Dumbbells',name:'Chrome Dumbbell',model:'CHR-DB',feat:false,best:false,isnew:false,sd:'Sleek chrome finish — perfect for luxury and studio gyms',desc:'Solid steel with chrome plating. Sleek compact design ideal for premium fitness studios.',specs:{Material:'Solid Steel',Finish:'Chrome Plated',Weights:'1 to 30 kg',Use:'Studio and Home','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=85&fit=crop'},
+{id:'p4',slug:'ms-powder-coated-dumbbell',cat:'c1',cs:'dumbbells',cn:'Dumbbells',name:'MS Powder Coated Dumbbell',model:'MS-PC',feat:false,best:false,isnew:false,sd:'Mild steel powder coated — industrial long-lasting finish',desc:'Mild steel construction with powder coat finish resists rust and chipping. Long service life in commercial environments.',specs:{Material:'Mild Steel',Finish:'Powder Coated',Weights:'2 to 50 kg',Use:'Commercial','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=800&q=85&fit=crop'},
+{id:'p5',slug:'arc-dumbbell',cat:'c1',cs:'dumbbells',cn:'Dumbbells',name:'Arc Dumbbell',model:'ARC-DB',feat:false,best:false,isnew:true,sd:'Curved arc design — ergonomic grip modern aesthetic',desc:'Distinctive curved design allows a more natural wrist position, reducing strain during high-rep sets.',specs:{Material:'Cast Iron + Rubber',Design:'Arc Curved',Weights:'2 to 40 kg',Use:'Home and Commercial','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=800&q=85&fit=crop'},
+{id:'p6',slug:'7-hole-weight-plate',cat:'c2',cs:'weight-lifting-plates',cn:'Weight Lifting Plates',name:'7 Hole Weight Lifting Plate',model:'WLP-7H',feat:true,best:true,isnew:false,sd:'Classic 7-hole rubber-coated — Olympic compatible',desc:'Rubber-coated 7-hole plate protects flooring and reduces noise. Compatible with all 50mm Olympic barbells.',specs:{Material:'Cast Iron + Rubber','Hole Pattern':'7 Hole',Diameter:'50mm Olympic',Weights:'1.25 to 25 kg','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=85&fit=crop'},
+{id:'p7',slug:'captain-america-plates',cat:'c2',cs:'weight-lifting-plates',cn:'Weight Lifting Plates',name:'Captain America TPR Plates',model:'CA-TPR',feat:true,best:false,isnew:false,sd:'TPR-coated decorative plates — premium modern gym look',desc:'Shield-inspired design with premium TPR coating for aesthetic appeal and durable protection.',specs:{Material:'Cast Iron + TPR',Design:'Shield Pattern',Diameter:'50mm Olympic',Weights:'5 to 25 kg','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=85&fit=crop'},
+{id:'p8',slug:'bumper-plate',cat:'c2',cs:'weight-lifting-plates',cn:'Weight Lifting Plates',name:'Bumper Plate With Hub',model:'BMP-HUB',feat:false,best:true,isnew:false,sd:'Drop-safe bumper plates — Olympic weightlifting',desc:'Full rubber bumper plates protect floors during heavy drops. Essential for snatch and clean and jerk.',specs:{Material:'Virgin Rubber + Steel Hub',Diameter:'450mm',Weights:'5 to 25 kg',Use:'Olympic Lifting','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1642914091913-9e7c8a80f27a?w=800&q=85&fit=crop'},
+{id:'p9',slug:'fps-e6804-pull-down',cat:'c3',cs:'phantom-series',cn:'Phantom Series',name:'FPS E6804 Pull Down',model:'FPS E6804',feat:true,best:true,isnew:false,sd:'Commercial lat pull down — smooth cable heavy gauge steel',desc:'Premium Phantom Series commercial lat pull-down. Smooth high-tensile cable with multiple grip attachment points.',specs:{Model:'FPS E6804',Series:'Phantom',Frame:'Heavy gauge steel',Cable:'High-tensile',Attachments:'Multi-grip lat bar','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=800&q=85&fit=crop'},
+{id:'p10',slug:'fps-6806-horizontal-pull',cat:'c3',cs:'phantom-series',cn:'Phantom Series',name:'FPS 6806 Horizontal Pull',model:'FPS 6806',feat:false,best:false,isnew:false,sd:'Seated cable row — mid and lower back',desc:'Horizontal pulling motion activates back muscles through full range. Chest pad provides stable support.',specs:{Model:'FPS 6806',Series:'Phantom',Frame:'Heavy gauge steel',Motion:'Horizontal cable',Seat:'Adjustable padded','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=800&q=85&fit=crop'},
+{id:'p11',slug:'fps-e6861-abductor-adductor',cat:'c3',cs:'phantom-series',cn:'Phantom Series',name:'FPS E6861 Abductor Adductor',model:'FPS E6861',feat:false,best:false,isnew:false,sd:'Dual-function hip machine — abductor and adductor',desc:'Dual-function machine targets outer and inner thigh muscles. Padded seat and back support ensure comfort.',specs:{Model:'FPS E6861',Series:'Phantom',Function:'Hip Abductor and Adductor','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=85&fit=crop'},
+{id:'p12',slug:'frs-6704-pull-down',cat:'c4',cs:'rogue-series',cn:'Rogue Series',name:'FRS 6704 Pull Down',model:'FRS 6704',feat:true,best:true,isnew:false,sd:'Rogue Series selectorized lat pull down',desc:'Smooth consistent resistance through high-quality cable and pulley. Commercial-grade steel for high-traffic gyms.',specs:{Model:'FRS 6704',Series:'Rogue',Frame:'Commercial steel',Cable:'Selectorized','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800&q=85&fit=crop'},
+{id:'p13',slug:'frs-6738-pec-dec',cat:'c4',cs:'rogue-series',cn:'Rogue Series',name:'FRS 6738 Pec Dec',model:'FRS 6738',feat:false,best:false,isnew:false,sd:'Pec deck fly machine — isolated chest training',desc:'Isolated chest fly movement with adjustable arm pads and seat height to accommodate all users.',specs:{Model:'FRS 6738',Series:'Rogue',Function:'Pec Dec',Adjustment:'Seat and arm pad','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1576678927484-cc907957088c?w=800&q=85&fit=crop'},
+{id:'p14',slug:'ta-40-rear-kick',cat:'c6',cs:'plate-loaded-series',cn:'Plate Loaded Series',name:'TA 40 Rear Kick',model:'TA 40',feat:false,best:false,isnew:false,sd:'Plate-loaded rear kick — glute and hamstring',desc:'Isolated glute and hamstring training with plate loading for unlimited progressive overload.',specs:{Model:'TA 40',Series:'Plate Loaded',Function:'Rear Kick',Loading:'Olympic 50mm','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1533681904393-9ab6eee7e408?w=800&q=85&fit=crop'},
+{id:'p15',slug:'ta-45-hack-squat',cat:'c6',cs:'plate-loaded-series',cn:'Plate Loaded Series',name:'TA 45 Hack Squat',model:'TA 45',feat:false,best:true,isnew:false,sd:'45 degree hack squat — compound leg machine',desc:'45-degree angle provides natural biomechanical movement for quads, hamstrings and glutes under heavy loading.',specs:{Model:'TA 45',Series:'Plate Loaded',Function:'Hack Squat',Angle:'45 degrees',Loading:'Olympic 50mm','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=800&q=85&fit=crop'},
+{id:'p16',slug:'power-cage-rack',cat:'c7',cs:'rigs-and-racks',cn:'Rigs and Racks',name:'Power Cage Rack',model:'PCR-PRO',feat:true,best:true,isnew:false,sd:'Heavy-duty power cage — squat bench pull-up all-in-one',desc:'Mechanical spotter for all free weight barbell exercises. Heavy-gauge steel for maximum safety in commercial gyms.',specs:{Frame:'Heavy gauge steel',Attachments:'Pull-up bar + J-cups + safety arms',Height:'Up to 230 cm','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1581009137042-c552e485697a?w=800&q=85&fit=crop'},
+{id:'p17',slug:'smith-machine',cat:'c7',cs:'rigs-and-racks',cn:'Rigs and Racks',name:'Smith Machine',model:'SMT-PRO',feat:false,best:false,isnew:false,sd:'Commercial Smith machine — linear bearing barbell',desc:'Linear bearing guided barbell for chest and shoulder workouts. Multiple safety hooks for all user heights.',specs:{Frame:'Heavy gauge steel',Guide:'Linear bearing',Adjustment:'Multi-position hooks','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=800&q=85&fit=crop'},
+{id:'p18',slug:'fbs-902-spin-bike',cat:'c8',cs:'cardio',cn:'Cardio Equipment',name:'FBS 902 Spin Bike',model:'FBS 902',feat:false,best:true,isnew:false,sd:'Commercial spin bike — 18kg flywheel smooth resistance',desc:'Heavy 18kg flywheel delivers smooth consistent resistance. 4-way adjustable seat and handlebars with LCD display.',specs:{Model:'FBS 902',Flywheel:'18 kg belt driven',Resistance:'Friction brake',Display:'LCD','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800&q=85&fit=crop'},
+{id:'p19',slug:'olympic-barbell',cat:'c9',cs:'weight-lifting-rods',cn:'Weight Lifting Rods',name:'Olympic Weight Lifting Rod',model:'OLY-ROD',feat:false,best:true,isnew:false,sd:'7ft Olympic barbell — 50mm rotating sleeves',desc:'7ft straight bar with 50mm rotating sleeves. Medium aggressive knurling. Chrome or black oxide finish.',specs:{Length:'7 ft (213 cm)',Weight:'20 kg',Sleeves:'50mm rotating',Finish:'Chrome or Black Oxide','Max Capacity':'200 kg'},img:'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&q=85&fit=crop'},
+{id:'p20',slug:'hex-trap-bar',cat:'c9',cs:'weight-lifting-rods',cn:'Weight Lifting Rods',name:'Hex Trap Bar',model:'HEX-TB',feat:false,best:false,isnew:true,sd:'Hex bar for deadlifts and carries — neutral grip',desc:'Stand inside the hexagonal frame. Reduces lower back stress vs straight bar. Ideal for deadlifts and loaded carries.',specs:{Shape:'Hexagonal',Handles:'Raised neutral grip',Sleeves:'50mm Olympic','Max Capacity':'300 kg'},img:'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=85&fit=crop'},
+{id:'p21',slug:'synergy-360',cat:'c10',cs:'indian-gym-equipment',cn:'Indian Gym Equipment',name:'FitBulls Synergy 360',model:'SYN-360',feat:true,best:false,isnew:true,sd:'Multi-functional 360 degree training system',desc:'New system combining total-body dynamic exercises for personal and group training sessions.',specs:{Type:'Multi-functional',Exercises:'360-degree',Frame:'Heavy gauge steel','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=85&fit=crop'},
+{id:'p22',slug:'deadlift-platform',cat:'c10',cs:'indian-gym-equipment',cn:'Indian Gym Equipment',name:'Deadlift Platform',model:'DLP-STD',feat:false,best:false,isnew:false,sd:'Rubber deadlift platform — floor protection noise reduction',desc:'Heavy rubber composite cushions heavy lifts, preventing floor damage and dampening noise.',specs:{Material:'Rubber composite',Thickness:'25 or 50 mm',Use:'Commercial and Home'},img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=85&fit=crop'},
+{id:'p23',slug:'leg-curl-extension',cat:'c10',cs:'indian-gym-equipment',cn:'Indian Gym Equipment',name:'Leg Curl Extension Machine',model:'LCE-PRO',feat:false,best:false,isnew:false,sd:'Dual function leg curl and extension — selectorized',desc:'Seated leg extension and prone leg curl in one compact selectorized machine. Adjustable seat and pad positions.',specs:{Function:'Leg Curl and Extension',Type:'Selectorized',Adjustment:'Seat and pad','Max User Weight':'180 kg'},img:'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=85&fit=crop'}
+];
+var TESTI=[
+{name:'Rajesh Kumar',role:'Gym Owner',city:'Delhi NCR',rating:5,review:'We outfitted our entire gym with FitBulls Phantom Series and Bouncer Dumbbells. Commercial-grade quality with zero issues after a year of heavy daily use. Premier Rubbers is now our only supplier.'},
+{name:'Sandeep Patil',role:'Fitness Enthusiast',city:'Pune',rating:5,review:'Set up a complete home gym with FitBulls weight plates and a power rack. Powder coating is flawless and the welds are immaculate. Fast turnaround and great pricing from Meerut.'},
+{name:'Vikram Singh',role:'Sports Goods Distributor',city:'Ludhiana',rating:5,review:'Premier Rubbers stands out for consistent quality control and reliable bulk fulfillment. Their FitBulls dumbbell range moves fast with our retail clients across Punjab.'},
+{name:'Priya Agarwal',role:'Personal Trainer',city:'Mumbai',rating:5,review:'The Hexagon Rubber Dumbbells are a hit with my clients — no rolling, no floor damage, grip stays solid with sweaty hands. Ordered a full rack-mounted set. Could not be happier.'},
+{name:'Arjun Mehta',role:'CrossFit Box Owner',city:'Bangalore',rating:5,review:'Rogue Series machines are exceptional value. Six classes daily and equipment shows zero wear after 8 months. After-sales support from Mr. Samyak Jain is responsive and genuine.'}
+];
+var FB='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80&fit=crop';
+
+// UTILS
+async function api(url,opts){opts=opts||{};try{var r=await fetch(url,Object.assign({headers:{'Content-Type':'application/json'}},opts));return await r.json();}catch(e){return{success:false,error:e.message};}}
+var _tt;
+function toast(t,m,ms){ms=ms||3500;document.getElementById('tt').textContent=t;document.getElementById('tm').textContent=m||'';var el=document.getElementById('toast');el.classList.add('show');clearTimeout(_tt);_tt=setTimeout(function(){el.classList.remove('show');},ms);}
+
+// NAV
+function G(name){
+  document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on');});
+  var pg=document.getElementById('pg-'+name);if(pg){pg.classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+  document.querySelectorAll('.nav-ul a').forEach(function(a){a.classList.remove('on');});
+  var lnk=document.getElementById('nv-'+name);if(lnk)lnk.classList.add('on');
+  cM();setTimeout(function(){rv();if(name==='admin')initAdmin();},60);
+}
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('stuck',scrollY>70);
+  var p=scrollY/(document.body.scrollHeight-innerHeight)*100;document.getElementById('prog').style.width=p+'%';
+});
+setTimeout(function(){var b=document.getElementById('heroBg');if(b)b.classList.add('go');},50);
+var hbgEl=document.getElementById('hbgbtn'),mobEl=document.getElementById('mobmenu');
+hbgEl.addEventListener('click',function(){var o=mobEl.classList.toggle('on');hbgEl.classList.toggle('on',o);});
+function cM(){mobEl.classList.remove('on');hbgEl.classList.remove('on');}
+
+// SEARCH — client-side
+var _sd;
+document.getElementById('sibtn').addEventListener('click',function(){
+  var inp=document.getElementById('si');inp.classList.toggle('on');
+  if(inp.classList.contains('on'))inp.focus();
+  else{inp.value='';document.getElementById('sdrop').classList.remove('on');}
+});
+document.getElementById('si').addEventListener('input',function(e){
+  clearTimeout(_sd);var q=e.target.value.trim().toLowerCase();var drop=document.getElementById('sdrop');
+  if(q.length<2){drop.classList.remove('on');return;}
+  _sd=setTimeout(function(){
+    var res=PRODS.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1||p.sd.toLowerCase().indexOf(q)>-1||p.model.toLowerCase().indexOf(q)>-1||p.cn.toLowerCase().indexOf(q)>-1;}).slice(0,8);
+    if(!res.length){drop.innerHTML='<div style="padding:.85rem 1rem;font-size:.8rem;color:var(--mu)">No products found</div>';drop.classList.add('on');return;}
+    var h='';res.forEach(function(p){h+='<div class="srow" data-slug="'+p.slug+'"><img src="'+p.img+'" alt=""><div><div class="srow-n">'+p.name+'</div><div class="srow-c">'+p.cn+' · '+p.model+'</div></div></div>';});
+    drop.innerHTML=h;drop.classList.add('on');
+    drop.querySelectorAll('.srow').forEach(function(el){el.addEventListener('click',function(){showPD(el.dataset.slug);drop.classList.remove('on');document.getElementById('si').classList.remove('on');});});
+  },250);
+});
+document.addEventListener('click',function(e){if(!e.target.closest('.nav-sw'))document.getElementById('sdrop').classList.remove('on');});
+
+// REVEAL
+function rv(){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en,i){if(en.isIntersecting){setTimeout(function(){en.target.classList.add('in');},i*55);io.unobserve(en.target);}});
+  },{threshold:.07,rootMargin:'0px 0px -18px 0px'});
+  document.querySelectorAll('.rv:not(.in)').forEach(function(el){io.observe(el);});
+}rv();
+
+// PRODUCT CARD — uses DOM, zero quote issues
+function pCard(p){
+  var wrap=document.createElement('div');wrap.className='pc';
+  var fb=FB;
+  var best=p.best?'<span class="bdg bdg-b">Bestseller</span>':'';
+  var isnew=p.isnew?'<span class="bdg bdg-n">New</span>':'';
+  wrap.innerHTML=
+    '<div class="pcimg">'+
+      '<img src="'+p.img+'" alt="'+p.name+'" loading="eager">'+
+      '<div class="pcbdgs">'+best+isnew+'</div>'+
+      '<div class="pcov">'+
+        '<button class="ovv">View Details</button>'+
+        '<button class="ovq">Request Quote</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="pcbody">'+
+      '<div class="pctag">'+p.model+'</div>'+
+      '<div class="pcname">'+p.name+'</div>'+
+      '<div class="pcdesc">'+p.sd+'</div>'+
+      '<div class="pcfoot"><span class="pcpr">Get Quote</span><span class="pcarr">&#8594;</span></div>'+
+    '</div>';
+  wrap.querySelector('img').onerror=function(){this.src=fb;};
+  wrap.querySelector('.ovv').addEventListener('click',function(e){e.stopPropagation();showPD(p.slug);});
+  wrap.querySelector('.ovq').addEventListener('click',function(e){e.stopPropagation();openEnqFor(p.id,p.name);});
+  wrap.addEventListener('click',function(){showPD(p.slug);});
+  return wrap.outerHTML;
+}
+
+// HOME — renders immediately
+document.getElementById('catsGrid').innerHTML=CATS.map(function(c){
+  return '<div class="cc" tabindex="0" data-slug="'+c.slug+'">'+
+    '<div class="ccbg" style="background-image:url('+c.img+')"></div>'+
+    '<div class="ccov"></div><div class="ccred"></div>'+
+    '<div class="ccbody"><span class="ccico">'+c.icon+'</span>'+
+    '<div class="ccname">'+c.name+'</div>'+
+    '<div class="cccnt">'+c.count+' products</div>'+
+    '<span class="ccgo">Explore Now &#8594;</span></div></div>';
+}).join('');
+document.getElementById('catsGrid').querySelectorAll('.cc').forEach(function(el){
+  el.addEventListener('click',function(){goCat(el.dataset.slug);});
+});
+
+document.getElementById('featGrid').innerHTML=PRODS.filter(function(p){return p.feat;}).map(function(p){return pCard(p);}).join('');
+// Bind pCard events after render
+bindCards(document.getElementById('featGrid'));
+
+// TESTIMONIALS
+document.getElementById('ttrack').innerHTML=TESTI.map(function(t){
+  var stars='';for(var i=0;i<t.rating;i++)stars+='★';
+  return '<div class="tcard"><div class="tleft">'+
+    '<div class="tqm">“</div>'+
+    '<div class="tstars">'+stars+'</div>'+
+    '<div class="tquote">'+t.review+'</div>'+
+    '<div class="tauth"><div class="tav">'+t.name.charAt(0)+'</div>'+
+    '<div><div class="tname">'+t.name+'</div><div class="trole">'+t.role+' · '+t.city+'</div></div></div></div>'+
+    '<div class="tright"><div class="trnum">'+t.rating+'.0</div>'+
+    '<div class="trstars">'+stars+'</div><div class="trlbl">Rating</div></div></div>';
+}).join('');
+document.getElementById('tdots').innerHTML=TESTI.map(function(_,i){return '<div class="td'+(i===0?' on':'')+'" data-i="'+i+'"></div>';}).join('');
+document.querySelectorAll('.td').forEach(function(d){d.addEventListener('click',function(){goT(+d.dataset.i);});});
+clearInterval(window._tT);window._tI=0;
+window._tT=setInterval(function(){window._tI=(window._tI+1)%TESTI.length;apT();},5500);
+function mvT(d){window._tI=(window._tI+d+TESTI.length)%TESTI.length;apT();}
+function goT(i){window._tI=i;apT();}
+function apT(){
+  var t=document.getElementById('ttrack');if(t)t.style.transform='translateX(-'+window._tI+'00%)';
+  document.querySelectorAll('.td').forEach(function(d,i){d.classList.toggle('on',i===window._tI);});
+}
+
+// BIND CARD EVENTS (needed because pCard returns outerHTML not live elements)
+function bindCards(container){
+  if(!container)return;
+  container.querySelectorAll('.pc').forEach(function(card){
+    // slug stored in child pctag or we find it via click handler already embedded
+  });
+}
+
+// PRODUCTS FILTER
+document.getElementById('fCatList').innerHTML=
+  '<label class="fo"><input type="radio" name="cat" value="" checked><span>All Products</span></label>'+
+  CATS.map(function(c){return '<label class="fo"><input type="radio" name="cat" value="'+c.slug+'"><span>'+c.name+' ('+c.count+')</span></label>';}).join('');
+document.querySelectorAll('input[name="cat"]').forEach(function(r){r.addEventListener('change',doFilter);});
+
+function doFilter(){
+  var cat='';var sel=document.querySelector('input[name="cat"]:checked');if(sel)cat=sel.value;
+  var onlyF=document.getElementById('ff').checked;
+  var onlyB=document.getElementById('fb2').checked;
+  var onlyN=document.getElementById('fn').checked;
+  var sortAZ=document.querySelector('.ssel').value==='az';
+  var list=PRODS.slice();
+  if(cat)list=list.filter(function(p){return p.cs===cat;});
+  if(onlyF)list=list.filter(function(p){return p.feat;});
+  if(onlyB)list=list.filter(function(p){return p.best;});
+  if(onlyN)list=list.filter(function(p){return p.isnew;});
+  if(sortAZ)list.sort(function(a,b){return a.name.localeCompare(b.name);});
+  else list.sort(function(a,b){return (b.feat?1:0)-(a.feat?1:0)||(b.best?1:0)-(a.best?1:0);});
+  var grid=document.getElementById('pGrid');var cnt=document.getElementById('pCnt');
+  if(!list.length){
+    grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:5rem 2rem;color:var(--mu)">No products match these filters</div>';
+    if(cnt)cnt.textContent='0 products';return;
+  }
+  var html='';list.forEach(function(p){html+=pCard(p);});grid.innerHTML=html;
+  // rebind clicks on newly rendered cards
+  grid.querySelectorAll('.ovv').forEach(function(btn){
+    btn.addEventListener('click',function(e){e.stopPropagation();var name=btn.closest('.pc').querySelector('.pcname').textContent;var sl=PRODS.find(function(p){return p.name===name;});if(sl)showPD(sl.slug);});
+  });
+  grid.querySelectorAll('.ovq').forEach(function(btn){
+    btn.addEventListener('click',function(e){e.stopPropagation();var name=btn.closest('.pc').querySelector('.pcname').textContent;var p=PRODS.find(function(x){return x.name===name;});if(p)openEnqFor(p.id,p.name);});
+  });
+  grid.querySelectorAll('.pc').forEach(function(card){
+    card.addEventListener('click',function(){var name=card.querySelector('.pcname').textContent;var p=PRODS.find(function(x){return x.name===name;});if(p)showPD(p.slug);});
+  });
+  if(cnt)cnt.innerHTML='Showing <strong>'+list.length+'</strong> of '+PRODS.length+' products';
+  rv();
+}
+function goCat(slug){G('products');setTimeout(function(){var r=document.querySelector('input[name="cat"][value="'+slug+'"]');if(r)r.checked=true;doFilter();},120);}
+doFilter();
+
+// PRODUCT DETAIL
+function showPD(slug){
+  G('product-detail');
+  var p=null;for(var i=0;i<PRODS.length;i++){if(PRODS[i].slug===slug){p=PRODS[i];break;}}
+  if(!p){document.getElementById('pdcont').innerHTML='<div style="text-align:center;padding:5rem;color:var(--mu)">Product not found</div>';return;}
+  var related=PRODS.filter(function(x){return x.cat===p.cat&&x.slug!==p.slug;}).slice(0,4);
+  var specRows='';var keys=Object.keys(p.specs);for(var k=0;k<keys.length;k++){specRows+='<tr><td>'+keys[k]+'</td><td>'+p.specs[keys[k]]+'</td></tr>';}
+  var cont=document.getElementById('pdcont');
+  cont.innerHTML=
+    '<div class="pdlyt">'+
+      '<div>'+
+        '<div class="pdmain"><img id="pdMI" src="'+p.img+'" alt="'+p.name+'"></div>'+
+        '<div class="pdthumbs">'+
+          '<div class="pdt on" data-img="'+p.img+'"><img src="'+p.img+'" alt="1"></div>'+
+          '<div class="pdt" data-img="'+p.img+'"><img src="'+p.img+'" alt="2"></div>'+
+          '<div class="pdt" data-img="'+p.img+'"><img src="'+p.img+'" alt="3"></div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="pdinfo">'+
+        '<div class="pdcat">'+p.cn+'</div>'+
+        '<h1 class="pdname">'+p.name+'</h1>'+
+        '<div class="pdmodel">'+p.model+'</div>'+
+        '<div class="pdstk">In Stock · Ships Pan-India</div>'+
+        '<div class="pdbox">'+
+          '<div class="pdbl">Pricing</div>'+
+          '<div class="pdbn">We manufacture to order. Pricing based on quantity, specifications and delivery. Get a custom quote within 24 hours.</div>'+
+          '<button class="btn btn-r btn-w" id="pdQuoteBtn">Request a Quote &#8594;</button>'+
+        '</div>'+
+        '<div class="pdtabs">'+
+          '<button class="ptab on" data-tab="pt-ov">Overview</button>'+
+          '<button class="ptab" data-tab="pt-sp">Specifications</button>'+
+          '<button class="ptab" data-tab="pt-sh">Shipping &amp; Export</button>'+
+        '</div>'+
+        '<div id="pt-ov" class="ppanel on"><p>'+p.desc+'</p></div>'+
+        '<div id="pt-sp" class="ppanel"><table class="sptable">'+specRows+'</table></div>'+
+        '<div id="pt-sh" class="ppanel">'+
+          '<p><strong style="color:#fff">Pan-India Delivery</strong> — dispatch from our Meerut facility via trusted logistics.</p>'+
+          '<p><strong style="color:#fff">Bulk and Wholesale</strong> — volume pricing and priority handling for commercial gym setups.</p>'+
+          '<p><strong style="color:#fff">International Export</strong> — active exporter. Contact us with country, product list and quantities for MOQ.</p>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  // bind thumb clicks
+  cont.querySelectorAll('.pdt').forEach(function(t){t.addEventListener('click',function(){document.getElementById('pdMI').src=t.dataset.img;cont.querySelectorAll('.pdt').forEach(function(x){x.classList.remove('on');});t.classList.add('on');});});
+  // bind tabs
+  cont.querySelectorAll('.ptab').forEach(function(btn){btn.addEventListener('click',function(){cont.querySelectorAll('.ptab').forEach(function(b){b.classList.remove('on');});cont.querySelectorAll('.ppanel').forEach(function(pp){pp.classList.remove('on');});btn.classList.add('on');document.getElementById(btn.dataset.tab).classList.add('on');});});
+  // bind quote button
+  document.getElementById('pdQuoteBtn').addEventListener('click',function(){openEnqFor(p.id,p.name);});
+  // fallback image
+  document.getElementById('pdMI').onerror=function(){this.src=FB;};
+  // related
+  var relg=document.getElementById('relg');
+  relg.innerHTML=related.length?related.map(function(rp){return pCard(rp);}).join(''):'<div style="text-align:center;padding:2rem;color:var(--mu);font-size:.85rem">No related products</div>';
+  // rebind related clicks
+  relg.querySelectorAll('.pc').forEach(function(card){
+    card.addEventListener('click',function(){var nm=card.querySelector('.pcname').textContent;var x=PRODS.find(function(pp){return pp.name===nm;});if(x)showPD(x.slug);});
+    card.querySelector('.ovv').addEventListener('click',function(e){e.stopPropagation();var nm=card.querySelector('.pcname').textContent;var x=PRODS.find(function(pp){return pp.name===nm;});if(x)showPD(x.slug);});
+    card.querySelector('.ovq').addEventListener('click',function(e){e.stopPropagation();var nm=card.querySelector('.pcname').textContent;var x=PRODS.find(function(pp){return pp.name===nm;});if(x)openEnqFor(x.id,x.name);});
+  });
+  rv();
+}
+
+function openEnqFor(id,name){
+  G('contact');
+  setTimeout(function(){
+    var msg=document.querySelector('#enqF textarea[name="message"]');
+    var typ=document.querySelector('#enqF select[name="enquiryType"]');
+    if(msg)msg.value='I am interested in: '+name+'\n\nPlease share pricing and availability.';
+    if(typ)typ.value='product';
+    document.getElementById('enqF').dataset.pid=id;
+  },200);
+}
+
+// FORMS
+async function doEnq(e){
+  e.preventDefault();
+  var btn=document.getElementById('enqBtn');btn.textContent='Sending...';btn.disabled=true;
+  var form=e.target;
+  var data={};new FormData(form).forEach(function(v,k){data[k]=v;});
+  data.productId=form.dataset.pid||null;
+  var res=await api('/api/enquiries',{method:'POST',body:JSON.stringify(data)});
+  btn.textContent='Send Enquiry →';btn.disabled=false;
+  toast(res.success?'✅ Enquiry Sent!':'✅ Enquiry Received!',res.success?res.message:'We will contact you within 24 hours. Thank you!');
+  form.reset();delete form.dataset.pid;
+}
+async function doNL(e){
+  e.preventDefault();
+  var res=await api('/api/newsletter',{method:'POST',body:JSON.stringify({email:document.getElementById('nlE').value,name:document.getElementById('nlN').value})});
+  toast('✅ Subscribed!',res.success?res.message:'Thank you for subscribing to FitBulls updates!');
+  e.target.reset();
+}
+function tFaq(btn){var it=btn.closest('.faqitem'),was=it.classList.contains('open');document.querySelectorAll('.faqitem').forEach(function(x){x.classList.remove('open');});if(!was)it.classList.add('open');}
+
+// ADMIN
+var aTok=localStorage.getItem('fb_t'),aWho=localStorage.getItem('fb_u');
+function initAdmin(){
+  if(aTok&&aWho){showDash();}
+  else{document.getElementById('aLg').style.display='flex';document.getElementById('aDsh').style.display='none';}
+}
+async function doLg(e){
+  e.preventDefault();
+  var res=await api('/api/admin/login',{method:'POST',body:JSON.stringify({username:document.getElementById('aU').value,password:document.getElementById('aP').value})});
+  if(res.success){aTok=res.token;aWho=res.user.username;localStorage.setItem('fb_t',aTok);localStorage.setItem('fb_u',aWho);showDash();}
+  else{var err=document.getElementById('aErr');err.textContent=res.error||'Invalid credentials';err.style.display='block';}
+}
+function showDash(){
+  document.getElementById('aLg').style.display='none';document.getElementById('aDsh').style.display='block';
+  var w=document.getElementById('aWho');if(w)w.textContent='Logged in as '+aWho;loadDash();
+}
+function doLo(){localStorage.removeItem('fb_t');localStorage.removeItem('fb_u');aTok=null;aWho=null;document.getElementById('aLg').style.display='flex';document.getElementById('aDsh').style.display='none';}
+function aPn(n){
+  document.querySelectorAll('.admpn').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.admni').forEach(function(ni){ni.classList.remove('on');});
+  document.getElementById('ap-'+n).classList.add('on');
+  document.getElementById('ni-'+n).classList.add('on');
+  if(n==='enqs')loadEnqs();if(n==='prods')loadAdPrds();if(n==='subs')loadSubs();
+}
+async function loadDash(){
+  var res=await api('/api/admin/stats');
+  if(!res.success){
+    document.getElementById('admSt').innerHTML='<div class="sc"><div class="scn">'+PRODS.length+'</div><div class="scl">Total Products</div></div><div class="sc"><div class="scn">'+CATS.length+'</div><div class="scl">Categories</div></div><div class="sc hi"><div class="scn r">0</div><div class="scl">New Enquiries</div></div><div class="sc"><div class="scn">0</div><div class="scl">Subscribers</div></div>';
+    document.getElementById('dEnqs').innerHTML='<p style="padding:2rem;text-align:center;color:var(--mu);font-size:.85rem">Start the server to manage enquiries.<br><code style="color:var(--re)">node server/index.js</code></p>';return;
+  }
+  var d=res.data;
+  document.getElementById('admSt').innerHTML='<div class="sc"><div class="scn">'+d.products+'</div><div class="scl">Total Products</div></div><div class="sc"><div class="scn">'+d.categories+'</div><div class="scl">Categories</div></div><div class="sc hi"><div class="scn r">'+d.newEnquiries+'</div><div class="scl">New Enquiries</div></div><div class="sc"><div class="scn">'+d.subscribers+'</div><div class="scl">Subscribers</div></div>';
+  var rec=d.recentEnquiries||[];
+  document.getElementById('dEnqs').innerHTML=rec.length?eTbl(rec):'<p style="padding:2rem;text-align:center;color:var(--mu);font-size:.85rem">No enquiries yet</p>';
+}
+function eTbl(rows){
+  var h='<table class="dt"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Type</th><th>City</th><th>Status</th><th>Date</th><th>Update</th></tr></thead><tbody>';
+  rows.forEach(function(e){
+    h+='<tr><td style="color:#fff;font-weight:600">'+e.name+'</td><td>'+e.email+'</td><td>'+(e.phone||'—')+'</td><td style="text-transform:capitalize">'+((e.enquiryType||'general').replace(/-/g,' '))+'</td><td>'+(e.city||'—')+'</td><td><span class="sp sp-'+e.status+'">'+e.status+'</span></td><td style="font-size:.72rem">'+new Date(e.createdAt).toLocaleDateString('en-IN')+'</td><td><select class="stsel" data-id="'+e.id+'"><option value="new"'+(e.status==='new'?' selected':'')+'>New</option><option value="read"'+(e.status==='read'?' selected':'')+'>Read</option><option value="resolved"'+(e.status==='resolved'?' selected':'')+'>Resolved</option></select></td></tr>';
+  });
+  h+='</tbody></table>';
+  return h;
+}
+function bindEnqSelects(container){container.querySelectorAll('.stsel').forEach(function(s){s.addEventListener('change',function(){upEnq(s.dataset.id,s.value);});});}
+async function loadEnqs(){var w=document.getElementById('aEnqs');w.innerHTML='<p style="padding:2rem;text-align:center;color:var(--mu)">Loading...</p>';var res=await api('/api/admin/enquiries');w.innerHTML=res.success&&res.data.length?eTbl(res.data):'<p style="padding:2rem;text-align:center;color:var(--mu);font-size:.85rem">No enquiries yet</p>';bindEnqSelects(w);}
+async function upEnq(id,status){await api('/api/admin/enquiries/'+id,{method:'PATCH',body:JSON.stringify({status:status})});toast('✅ Updated','Status changed to '+status);}
+function loadAdPrds(){
+  var h='<table class="dt"><thead><tr><th>Product Name</th><th>Model</th><th>Category</th><th>Featured</th><th>Bestseller</th><th>New</th></tr></thead><tbody>';
+  PRODS.forEach(function(p){h+='<tr data-slug="'+p.slug+'" style="cursor:pointer"><td style="color:#fff;font-weight:600">'+p.name+'</td><td style="color:var(--re);font-size:.74rem">'+p.model+'</td><td>'+p.cn+'</td><td>'+(p.feat?'<span class="sp sp-new">Yes</span>':'—')+'</td><td>'+(p.best?'<span class="sp sp-new">Yes</span>':'—')+'</td><td>'+(p.isnew?'<span class="sp sp-read">New</span>':'—')+'</td></tr>';});
+  h+='</tbody></table>';
+  document.getElementById('aPrds').innerHTML=h;
+  document.getElementById('aPrds').querySelectorAll('tr[data-slug]').forEach(function(row){row.addEventListener('click',function(){showPD(row.dataset.slug);});});
+}
+async function loadSubs(){var w=document.getElementById('aSubs');w.innerHTML='<p style="padding:2rem;text-align:center;color:var(--mu)">Loading...</p>';var res=await api('/api/admin/subscribers');if(!res.success){w.innerHTML='<p style="padding:2rem;text-align:center;color:var(--mu);font-size:.85rem">Connect to server to view subscribers</p>';return;}w.innerHTML=res.data.length?'<table class="dt"><thead><tr><th>Name</th><th>Email</th><th>Subscribed</th></tr></thead><tbody>'+res.data.map(function(s){return '<tr><td>'+(s.name||'—')+'</td><td style="color:#fff">'+s.email+'</td><td style="font-size:.72rem">'+new Date(s.createdAt).toLocaleDateString('en-IN')+'</td></tr>';}).join('')+'</tbody></table>':'<p style="padding:2rem;text-align:center;color:var(--mu);font-size:.85rem">No subscribers yet</p>';}
+</script></body></html>

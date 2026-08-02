@@ -1,0 +1,824 @@
+{
+  "categories": [
+    {
+      "id": "cat-01",
+      "slug": "dumbbells",
+      "name": "Dumbbells",
+      "icon": "💪",
+      "product_count": 5,
+      "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=85&fit=crop"
+    },
+    {
+      "id": "cat-02",
+      "slug": "weight-lifting-plates",
+      "name": "Weight Lifting Plates",
+      "icon": "⚖️",
+      "product_count": 3,
+      "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=85&fit=crop"
+    },
+    {
+      "id": "cat-03",
+      "slug": "phantom-series",
+      "name": "Phantom Series",
+      "icon": "🏭",
+      "product_count": 3,
+      "image": "https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=600&q=85&fit=crop"
+    },
+    {
+      "id": "cat-04",
+      "slug": "rogue-series",
+      "name": "Rogue Series",
+      "icon": "🔩",
+      "product_count": 2,
+      "image": "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&q=85&fit=crop"
+    },
+    {
+      "id": "cat-05",
+      "slug": "fld-series",
+      "name": "FLD Series",
+      "icon": "🏗️",
+      "product_count": 2,
+      "image": "https://images.unsplash.com/photo-1576678927484-cc907957088c?w=600&q=85&fit=crop"
+    },
+    {
+      "id": "cat-06",
+      "slug": "plate-loaded-series",
+      "name": "Plate Loaded Series",
+      "icon": "🎯",
+      "product_count": 2,
+      "image": "https://images.unsplash.com/photo-1533681904393-9ab6eee7e408?w=600&q=85&fit=crop"
+    },
+    {
+      "id": "cat-07",
+      "slug": "rigs-and-racks",
+      "name": "Rigs & Racks",
+      "icon": "🏆",
+      "product_count": 2,
+      "image": "https://images.unsplash.com/photo-1581009137042-c552e485697a?w=600&q=85&fit=crop"
+    },
+    {
+      "id": "cat-08",
+      "slug": "cardio",
+      "name": "Cardio Equipment",
+      "icon": "🏃",
+      "product_count": 1,
+      "image": "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=600&q=85&fit=crop"
+    },
+    {
+      "id": "cat-09",
+      "slug": "weight-lifting-rods",
+      "name": "Weight Lifting Rods",
+      "icon": "🥇",
+      "product_count": 2,
+      "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=600&q=85&fit=crop"
+    },
+    {
+      "id": "cat-10",
+      "slug": "indian-gym-equipment",
+      "name": "Indian Gym Equipment",
+      "icon": "🇮🇳",
+      "product_count": 3,
+      "image": "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=85&fit=crop"
+    }
+  ],
+  "products": [
+    {
+      "id": "p-001",
+      "slug": "fitbulls-bouncer-dumbbell",
+      "categoryId": "cat-01",
+      "categoryName": "Dumbbells",
+      "name": "FitBulls Bouncer Dumbbell",
+      "modelCode": "BOUND-DB",
+      "featured": true,
+      "bestseller": true,
+      "isNew": false,
+      "shortDesc": "Unisex vinyl-coated cast iron — ideal for home and gym workouts",
+      "description": "A pair of unisex vinyl dumbbells ideal for women and beginners. Superior quality cast iron topped with a smooth vinyl coating provides an anti-slip grip and prevents damage to the floor.",
+      "specs": {
+        "Material": "Cast Iron + Vinyl Coating",
+        "Weights": "1 kg to 25 kg pairs",
+        "Grip": "Anti-slip vinyl",
+        "Use": "Home & Commercial Gym",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "dumbbell",
+        "vinyl",
+        "home gym"
+      ]
+    },
+    {
+      "id": "p-002",
+      "slug": "fitbulls-hexagon-rubber-dumbbell",
+      "categoryId": "cat-01",
+      "categoryName": "Dumbbells",
+      "name": "FitBulls Hexagon Rubber Dumbbell",
+      "modelCode": "HEX-RB",
+      "featured": true,
+      "bestseller": true,
+      "isNew": false,
+      "shortDesc": "Hex design prevents rolling — rubber coated, commercial grade",
+      "description": "The Hex Dumbbells are a durable and versatile free weights solution. Their unique hexagonal design prevents rolling, while the rubber coating protects flooring and reduces noise.",
+      "specs": {
+        "Material": "Cast Iron + Rubber Coating",
+        "Shape": "Hexagonal anti-roll",
+        "Weights": "2 kg to 50 kg pairs",
+        "Handle": "Knurled chrome steel",
+        "Use": "Commercial & Home Gym",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "dumbbell",
+        "rubber",
+        "hex",
+        "commercial"
+      ]
+    },
+    {
+      "id": "p-003",
+      "slug": "fitbulls-ms-powder-coated-dumbbell",
+      "categoryId": "cat-01",
+      "categoryName": "Dumbbells",
+      "name": "MS Powder Coated Dumbbell",
+      "modelCode": "MS-PC",
+      "featured": false,
+      "bestseller": false,
+      "isNew": false,
+      "shortDesc": "Mild steel powder coated — long-lasting industrial finish",
+      "description": "Mild steel construction with a durable powder coat finish provides resistance to rust and chipping, ensuring long service life in commercial environments.",
+      "specs": {
+        "Material": "Mild Steel",
+        "Finish": "Powder Coated",
+        "Weights": "2 kg to 50 kg",
+        "Use": "Commercial & Home Gym",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "dumbbell",
+        "steel",
+        "powder coat"
+      ]
+    },
+    {
+      "id": "p-004",
+      "slug": "fitbulls-chrome-dumbbell",
+      "categoryId": "cat-01",
+      "categoryName": "Dumbbells",
+      "name": "FitBulls Chrome Dumbbell",
+      "modelCode": "CHR-DB",
+      "featured": false,
+      "bestseller": false,
+      "isNew": false,
+      "shortDesc": "Sleek chrome finish — perfect for studio and luxury gyms",
+      "description": "Chrome dumbbells offer a sleek, compact design ideal for home environments and premium fitness studios. Chrome plated finish is both attractive and durable.",
+      "specs": {
+        "Material": "Solid Steel",
+        "Finish": "Chrome Plated",
+        "Weights": "1 kg to 30 kg",
+        "Handle": "Knurled grip",
+        "Use": "Home & Studio Gym",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "dumbbell",
+        "chrome",
+        "studio"
+      ]
+    },
+    {
+      "id": "p-005",
+      "slug": "fitbulls-arc-dumbbell",
+      "categoryId": "cat-01",
+      "categoryName": "Dumbbells",
+      "name": "FitBulls Arc Dumbbell",
+      "modelCode": "ARC-DB",
+      "featured": false,
+      "bestseller": false,
+      "isNew": true,
+      "shortDesc": "Curved arc design — ergonomic grip, modern aesthetic",
+      "description": "FitBulls Arc Dumbbells combine a distinctive curved design with functional ergonomics. The arc shape allows a more natural wrist position, reducing strain during high-rep sets.",
+      "specs": {
+        "Material": "Cast Iron + Rubber Coating",
+        "Design": "Arc Curved",
+        "Weights": "2 kg to 40 kg",
+        "Handle": "Ergonomic knurled steel",
+        "Use": "Home & Commercial Gym",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "dumbbell",
+        "arc",
+        "ergonomic"
+      ]
+    },
+    {
+      "id": "p-006",
+      "slug": "7-hole-weight-lifting-plate",
+      "categoryId": "cat-02",
+      "categoryName": "Weight Lifting Plates",
+      "name": "7 Hole Weight Lifting Plate",
+      "modelCode": "WLP-7H",
+      "featured": true,
+      "bestseller": true,
+      "isNew": false,
+      "shortDesc": "Classic 7-hole rubber-coated plate — Olympic compatible",
+      "description": "A 7 Hole Weight Lifting Plate used in combination with barbells or dumbbells. Rubber-coated construction protects flooring and reduces noise.",
+      "specs": {
+        "Material": "Cast Iron + Rubber Coating",
+        "Hole Pattern": "7 Hole",
+        "Diameter": "50mm Olympic standard",
+        "Available Weights": "1.25 kg to 25 kg",
+        "Use": "Commercial & Home Gym",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "plate",
+        "rubber",
+        "olympic"
+      ]
+    },
+    {
+      "id": "p-007",
+      "slug": "fitbulls-captain-america-plates",
+      "categoryId": "cat-02",
+      "categoryName": "Weight Lifting Plates",
+      "name": "Captain America TPR Plates",
+      "modelCode": "CA-TPR",
+      "featured": true,
+      "bestseller": false,
+      "isNew": false,
+      "shortDesc": "TPR-coated decorative plates — premium look for modern gyms",
+      "description": "Fitbulls TPR Coated Captain America Plates feature a distinctive shield-inspired design with premium TPR coating for aesthetic appeal and durable protection.",
+      "specs": {
+        "Material": "Cast Iron + TPR Coating",
+        "Design": "Captain America Shield",
+        "Diameter": "50mm Olympic standard",
+        "Available Weights": "5 kg to 25 kg",
+        "Use": "Commercial & Home Gym",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "plate",
+        "TPR",
+        "decorative"
+      ]
+    },
+    {
+      "id": "p-008",
+      "slug": "fitbulls-bumper-plate",
+      "categoryId": "cat-02",
+      "categoryName": "Weight Lifting Plates",
+      "name": "FitBulls Bumper Plate With Hub",
+      "modelCode": "BMP-HUB",
+      "featured": false,
+      "bestseller": true,
+      "isNew": false,
+      "shortDesc": "Drop-safe bumper plates — ideal for Olympic weightlifting",
+      "description": "FitBulls Bumper Plates protect you, your barbell, and your floors during heavy lifting. Essential for Olympic lifts including snatch and clean and jerk.",
+      "specs": {
+        "Material": "Virgin Rubber + Steel Hub",
+        "Design": "Full rubber bumper",
+        "Diameter": "450mm standard",
+        "Available Weights": "5 kg to 25 kg",
+        "Use": "Olympic Lifting & CrossFit",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1642914091913-9e7c8a80f27a?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "plate",
+        "bumper",
+        "olympic"
+      ]
+    },
+    {
+      "id": "p-009",
+      "slug": "fps-e6804-pull-down",
+      "categoryId": "cat-03",
+      "categoryName": "Phantom Series",
+      "name": "FPS E6804 Pull Down",
+      "modelCode": "FPS E6804",
+      "featured": true,
+      "bestseller": true,
+      "isNew": false,
+      "shortDesc": "Commercial lat pull down — smooth cable, heavy gauge steel",
+      "description": "The FPS E6804 Phantom Series Pull Down is a premium commercial lat pull-down machine built for high-volume gym use.",
+      "specs": {
+        "Model": "FPS E6804",
+        "Series": "Phantom Series",
+        "Frame": "Heavy gauge steel powder coated",
+        "Cable": "High-tensile steel",
+        "Attachments": "Multi-grip lat bar and close grip handle",
+        "Max User Weight": "180 kg",
+        "Use": "Commercial Gym"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "phantom",
+        "pull down",
+        "lat",
+        "commercial"
+      ]
+    },
+    {
+      "id": "p-010",
+      "slug": "fps-6806-horizontal-pull",
+      "categoryId": "cat-03",
+      "categoryName": "Phantom Series",
+      "name": "FPS 6806 Horizontal Pull",
+      "modelCode": "FPS 6806",
+      "featured": false,
+      "bestseller": false,
+      "isNew": false,
+      "shortDesc": "Seated cable row — targets mid and lower back",
+      "description": "The FPS 6806 Phantom Series Horizontal Pull activates the back muscles through a horizontal pulling motion. The chest pad ensures stable support.",
+      "specs": {
+        "Model": "FPS 6806",
+        "Series": "Phantom Series",
+        "Frame": "Heavy gauge steel",
+        "Motion": "Horizontal cable pull",
+        "Seat": "Adjustable padded seat",
+        "Max User Weight": "180 kg",
+        "Use": "Commercial Gym"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "phantom",
+        "cable row",
+        "back"
+      ]
+    },
+    {
+      "id": "p-011",
+      "slug": "fps-e6861-abductor-adductor",
+      "categoryId": "cat-03",
+      "categoryName": "Phantom Series",
+      "name": "FPS E6861 Abductor Adductor",
+      "modelCode": "FPS E6861",
+      "featured": false,
+      "bestseller": false,
+      "isNew": false,
+      "shortDesc": "Dual-function hip machine — abductor and adductor in one",
+      "description": "The FPS E6861 is a dual-function hip abductor and adductor machine targeting outer and inner thigh muscles.",
+      "specs": {
+        "Model": "FPS E6861",
+        "Series": "Phantom Series",
+        "Function": "Hip Abductor and Adductor",
+        "Frame": "Heavy gauge steel",
+        "Max User Weight": "180 kg",
+        "Use": "Commercial Gym"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "phantom",
+        "hip",
+        "adductor"
+      ]
+    },
+    {
+      "id": "p-012",
+      "slug": "frs-6704-pull-down",
+      "categoryId": "cat-04",
+      "categoryName": "Rogue Series",
+      "name": "FRS 6704 Pull Down",
+      "modelCode": "FRS 6704",
+      "featured": true,
+      "bestseller": true,
+      "isNew": false,
+      "shortDesc": "Rogue Series selectorized lat pull down — commercial grade",
+      "description": "The FRS 6704 Rogue Series Pull Down provides smooth, consistent resistance through a high-quality cable and pulley system.",
+      "specs": {
+        "Model": "FRS 6704",
+        "Series": "Rogue Series",
+        "Frame": "Commercial grade steel",
+        "Cable": "High-tensile selectorized",
+        "Max User Weight": "180 kg",
+        "Use": "Commercial Gym"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "rogue",
+        "pull down",
+        "lat"
+      ]
+    },
+    {
+      "id": "p-013",
+      "slug": "frs-6738-pec-dec",
+      "categoryId": "cat-04",
+      "categoryName": "Rogue Series",
+      "name": "FRS 6738 Pec Dec",
+      "modelCode": "FRS 6738",
+      "featured": false,
+      "bestseller": false,
+      "isNew": false,
+      "shortDesc": "Pec deck fly machine — isolated chest training",
+      "description": "The FRS 6738 Rogue Series Pec Dec provides isolated chest fly movement. Adjustable arm pads and seat height accommodate all users.",
+      "specs": {
+        "Model": "FRS 6738",
+        "Series": "Rogue Series",
+        "Function": "Pec Dec Chest Fly",
+        "Adjustment": "Seat and arm pad height",
+        "Max User Weight": "180 kg",
+        "Use": "Commercial Gym"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1576678927484-cc907957088c?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "rogue",
+        "pec dec",
+        "chest"
+      ]
+    },
+    {
+      "id": "p-014",
+      "slug": "ta-40-rear-kick",
+      "categoryId": "cat-06",
+      "categoryName": "Plate Loaded Series",
+      "name": "TA 40 Rear Kick",
+      "modelCode": "TA 40",
+      "featured": false,
+      "bestseller": false,
+      "isNew": false,
+      "shortDesc": "Plate-loaded rear kick — glute and hamstring isolation",
+      "description": "The TA 40 Rear Kick is a plate-loaded machine for isolated glute and hamstring training. Allows progressive overloading without weight stack limitations.",
+      "specs": {
+        "Model": "TA 40",
+        "Series": "Plate Loaded",
+        "Function": "Rear Kick",
+        "Loading": "Olympic plates 50mm",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1533681904393-9ab6eee7e408?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "plate loaded",
+        "glute",
+        "rear kick"
+      ]
+    },
+    {
+      "id": "p-015",
+      "slug": "ta-45-hack-squat",
+      "categoryId": "cat-06",
+      "categoryName": "Plate Loaded Series",
+      "name": "TA 45 Hack Squat",
+      "modelCode": "TA 45",
+      "featured": false,
+      "bestseller": true,
+      "isNew": false,
+      "shortDesc": "45 degree hack squat — plate loaded compound leg machine",
+      "description": "The TA 45 Hack Squat provides excellent lower body compound movement targeting quads, hamstrings and glutes at a 45-degree angle.",
+      "specs": {
+        "Model": "TA 45",
+        "Series": "Plate Loaded",
+        "Function": "Hack Squat",
+        "Angle": "45 degrees",
+        "Loading": "Olympic plates 50mm",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "plate loaded",
+        "hack squat",
+        "legs"
+      ]
+    },
+    {
+      "id": "p-016",
+      "slug": "power-cage-rack",
+      "categoryId": "cat-07",
+      "categoryName": "Rigs & Racks",
+      "name": "FitBulls Power Cage Rack",
+      "modelCode": "PCR-PRO",
+      "featured": true,
+      "bestseller": true,
+      "isNew": false,
+      "shortDesc": "Heavy-duty power cage — squat, bench, pull-up all-in-one",
+      "description": "A Power Cage functions as a mechanical spotter for free weight barbell exercises without movement restrictions. Built with heavy-gauge steel.",
+      "specs": {
+        "Frame": "Heavy gauge steel powder coated",
+        "Attachments": "Pull-up bar, J-cups, safety arms, dip bars",
+        "Footprint": "120 cm x 120 cm approx",
+        "Height": "Up to 230 cm",
+        "Max User Weight": "180 kg",
+        "Use": "Commercial & Home Gym"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1581009137042-c552e485697a?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "rack",
+        "power cage",
+        "squat rack"
+      ]
+    },
+    {
+      "id": "p-017",
+      "slug": "fitbulls-smith-machine",
+      "categoryId": "cat-07",
+      "categoryName": "Rigs & Racks",
+      "name": "FitBulls Smith Machine",
+      "modelCode": "SMT-PRO",
+      "featured": false,
+      "bestseller": false,
+      "isNew": false,
+      "shortDesc": "Commercial Smith machine — linear bearing guided barbell",
+      "description": "FitBulls Smith Machine is most suitable for chest and shoulder workout in a single station. Multiple linear bearings make it easy for any height user.",
+      "specs": {
+        "Frame": "Heavy gauge steel",
+        "Guide": "Linear bearing smooth track",
+        "Adjustment": "Multi-position seat and safety hooks",
+        "Max User Weight": "180 kg",
+        "Use": "Commercial Gym"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "smith machine",
+        "rack",
+        "barbell"
+      ]
+    },
+    {
+      "id": "p-018",
+      "slug": "fbs-902-spin-bike",
+      "categoryId": "cat-08",
+      "categoryName": "Cardio Equipment",
+      "name": "FBS 902 Spin Bike",
+      "modelCode": "FBS 902",
+      "featured": false,
+      "bestseller": true,
+      "isNew": false,
+      "shortDesc": "Commercial spin bike — 18kg flywheel, smooth resistance",
+      "description": "The FBS 902 Spin Bike is a commercial-grade indoor cycling bike. Heavy 18kg flywheel delivers smooth, consistent resistance.",
+      "specs": {
+        "Model": "FBS 902",
+        "Flywheel": "18 kg belt driven",
+        "Resistance": "Adjustable friction brake",
+        "Seat": "4-way adjustable",
+        "Display": "LCD speed, distance, calories",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "cardio",
+        "spin bike",
+        "cycling"
+      ]
+    },
+    {
+      "id": "p-019",
+      "slug": "olympic-weight-lifting-rod",
+      "categoryId": "cat-09",
+      "categoryName": "Weight Lifting Rods",
+      "name": "Olympic Weight Lifting Rod",
+      "modelCode": "OLY-ROD",
+      "featured": false,
+      "bestseller": true,
+      "isNew": false,
+      "shortDesc": "7ft Olympic barbell — 50mm rotating sleeves",
+      "description": "Premium Olympic Weight Lifting Rod manufactured in-house at Premier Rubbers. 7ft straight bar with 50mm rotating sleeves.",
+      "specs": {
+        "Length": "7 ft (213 cm)",
+        "Weight": "20 kg",
+        "Sleeves": "50mm rotating",
+        "Knurling": "Medium aggressive",
+        "Finish": "Chrome or black oxide",
+        "Max Capacity": "200 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "barbell",
+        "olympic",
+        "rod"
+      ]
+    },
+    {
+      "id": "p-020",
+      "slug": "hex-trap-bar",
+      "categoryId": "cat-09",
+      "categoryName": "Weight Lifting Rods",
+      "name": "Hex Trap Bar",
+      "modelCode": "HEX-TB",
+      "featured": false,
+      "bestseller": false,
+      "isNew": true,
+      "shortDesc": "Hex bar for deadlifts and farmers carry — neutral grip",
+      "description": "The Hex Trap Bar allows a person to stand inside the hexagonal frame. Reduces lower back stress compared to straight bar deadlifts.",
+      "specs": {
+        "Shape": "Hexagonal Diamond",
+        "Handles": "Raised neutral grip",
+        "Sleeves": "50mm Olympic",
+        "Weight": "Approx 25 kg",
+        "Max Capacity": "300 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "trap bar",
+        "hex bar",
+        "deadlift"
+      ]
+    },
+    {
+      "id": "p-021",
+      "slug": "fitbulls-synergy-360",
+      "categoryId": "cat-10",
+      "categoryName": "Indian Gym Equipment",
+      "name": "FitBulls Synergy 360",
+      "modelCode": "SYN-360",
+      "featured": true,
+      "bestseller": false,
+      "isNew": true,
+      "shortDesc": "Multi-functional 360 degree training system",
+      "description": "FitBulls Synergy 360 is a new system for personal training combining several popular total-body dynamic exercises.",
+      "specs": {
+        "Type": "Multi-functional training system",
+        "Exercises": "360-degree functional training",
+        "Frame": "Heavy gauge steel",
+        "Use": "Personal and Group Training",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "functional",
+        "synergy",
+        "360"
+      ]
+    },
+    {
+      "id": "p-022",
+      "slug": "fitbulls-deadlift-platform",
+      "categoryId": "cat-10",
+      "categoryName": "Indian Gym Equipment",
+      "name": "FitBulls Deadlift Platform",
+      "modelCode": "DLP-STD",
+      "featured": false,
+      "bestseller": false,
+      "isNew": false,
+      "shortDesc": "Rubber deadlift platform — protects floor, dampens noise",
+      "description": "FitBulls deadlift platform acts as a cushion during heavy lifts, preventing weight damage and dampening noise.",
+      "specs": {
+        "Material": "Heavy rubber composite",
+        "Thickness": "25 mm or 50 mm",
+        "Dimensions": "Custom sizes available",
+        "Function": "Weight drop protection",
+        "Max User Weight": "180 kg"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "platform",
+        "deadlift",
+        "rubber"
+      ]
+    },
+    {
+      "id": "p-023",
+      "slug": "fitbulls-leg-curl-extension",
+      "categoryId": "cat-10",
+      "categoryName": "Indian Gym Equipment",
+      "name": "Leg Curl Extension Machine",
+      "modelCode": "LCE-PRO",
+      "featured": false,
+      "bestseller": false,
+      "isNew": false,
+      "shortDesc": "Dual function leg curl and extension — smooth selectorized",
+      "description": "FitBulls Leg Curl Extension Machine provides dual functionality — seated leg extension and prone leg curl in one compact machine.",
+      "specs": {
+        "Function": "Leg Curl and Leg Extension",
+        "Type": "Dual function selectorized",
+        "Adjustment": "Seat and pad position adjustable",
+        "Max User Weight": "180 kg",
+        "Use": "Commercial Gym"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=85&fit=crop"
+      ],
+      "priceLabel": "Get Quote",
+      "tags": [
+        "leg curl",
+        "leg extension",
+        "selectorized"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "59b5c013-8287-4689-9fdb-e07071124e7c",
+      "name": "Rajesh Kumar",
+      "role": "Gym Owner",
+      "city": "Delhi NCR",
+      "rating": 5,
+      "review": "We outfitted our entire gym with FitBulls Phantom Series machines and Bouncer Dumbbells. Build quality is commercial-grade — zero issues after a year of heavy daily use. Premier Rubbers is now our only supplier."
+    },
+    {
+      "id": "b8855e82-86e3-4b3a-8c44-3ec53d69d741",
+      "name": "Sandeep Patil",
+      "role": "Fitness Enthusiast",
+      "city": "Pune",
+      "rating": 5,
+      "review": "Set up a complete home gym with FitBulls weight plates and a power rack. The powder coating is flawless and the welds are immaculate. Fast turnaround and great pricing."
+    },
+    {
+      "id": "d99cc0be-24b0-411c-8920-850558aab1d3",
+      "name": "Vikram Singh",
+      "role": "Sports Goods Distributor",
+      "city": "Ludhiana",
+      "rating": 5,
+      "review": "As a distributor, Premier Rubbers stands out for consistent quality control and reliable bulk order fulfillment. Their FitBulls dumbbell range moves fast with our retail clients."
+    },
+    {
+      "id": "693be6de-f671-40d2-a40c-175ccffe310f",
+      "name": "Priya Agarwal",
+      "role": "Certified Personal Trainer",
+      "city": "Mumbai",
+      "rating": 5,
+      "review": "The Hexagon Rubber Dumbbells are a hit with my clients — no rolling, no floor damage, and the grip stays solid even with sweaty hands. Could not be happier."
+    },
+    {
+      "id": "1279389c-6f79-427f-b98f-9dbf9ac1b41b",
+      "name": "Arjun Mehta",
+      "role": "CrossFit Box Owner",
+      "city": "Bangalore",
+      "rating": 5,
+      "review": "The Rogue Series machines are exceptional value. We run 6 classes a day and the equipment shows no wear after 8 months. The after-sales support from Mr. Samyak Jain is genuine."
+    }
+  ],
+  "enquiries": [],
+  "subscribers": [],
+  "users": [
+    {
+      "id": "1f3a6995-a215-4946-8307-a4bd630037f0",
+      "username": "admin",
+      "password": "fitbulls2024",
+      "role": "admin"
+    }
+  ]
+}
